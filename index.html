@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Ein freundlicher Lernplatz für Kinder in der 1. Klasse: Deutsch, Mathematik und Heimat- und Sachunterricht.">
+  <title>Klasse Eins — Mein Lernplatz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="activities.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Klasse Eins – Startseite">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span>klasse<span class="brand-highlight">eins</span></span>
+    </a>
+    <span class="topbar-note"><span class="sun-dot" aria-hidden="true"></span> Dein kleiner Lernplatz</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow">SCHÖN, DASS DU DA BIST</p>
+        <h1 id="welcome-title">Hallo, Lernprofi! <span aria-hidden="true">👋</span></h1>
+        <p class="welcome-subtitle">Worauf hast du heute Lust?</p>
+        <div class="welcome-note"><span aria-hidden="true">🌱</span> Üben in deinem Tempo. Jeder kleine Schritt zählt.</div>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-sun">☀️</span>
+        <span class="art-book">📚</span>
+        <span class="art-pencil">✏️</span>
+        <span class="art-sparkle sparkle-one">✦</span>
+        <span class="art-sparkle sparkle-two">✦</span>
+      </div>
+    </section>
+
+    <section class="progress-panel" aria-label="Dein Lernfortschritt">
+      <div class="progress-icon" aria-hidden="true">⭐</div>
+      <div class="progress-copy">
+        <p class="progress-title">Deine Lernsterne</p>
+        <p class="progress-caption" id="progress-caption">Fang mit einer Übung an!</p>
+      </div>
+      <div class="progress-count"><span id="star-count">0</span><span class="star-word">Sterne</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Fortschritt zum ersten Ziel" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progress-bar">
+        <span class="progress-fill" id="progress-fill"></span>
+      </div>
+      <span class="goal-label">Erstes Ziel: 3 Sterne</span>
+    </section>
+
+    <section class="activities-section" aria-labelledby="activities-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KLEINE ÜBUNGEN, GROSSE IDEEN</p>
+          <h2 id="activities-title">Was möchtest du üben?</h2>
+          <p class="section-description">Schritt für Schritt durch die 1. Klasse – mit einem Ausblick auf die 2. Klasse.</p>
+        </div>
+        <span class="activity-count" id="activity-count">23 Übungen</span>
+      </div>
+
+      <div class="subject-tabs" role="group" aria-label="Übungen nach Fach filtern">
+        <button class="subject-tab is-active" type="button" data-filter="all" aria-pressed="true">🌈 <span>Alles</span></button>
+        <button class="subject-tab" type="button" data-filter="deutsch" aria-pressed="false">📖 <span>Deutsch</span></button>
+        <button class="subject-tab" type="button" data-filter="mathe" aria-pressed="false">🔢 <span>Mathe</span></button>
+        <button class="subject-tab" type="button" data-filter="hsu" aria-pressed="false">🌿 <span>Welt entdecken</span></button>
+      </div>
+
+      <div class="activity-grid" id="activity-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="grownups" aria-labelledby="grownups-title">
+      <div class="grownups-heading">
+        <span class="grownups-icon" aria-hidden="true">🤝</span>
+        <div>
+          <p class="eyebrow">FÜR GROSSE LERNBEGLEITER</p>
+          <h2 id="grownups-title">Materialien &amp; Tipps</h2>
+          <p>Ideen zum Weiterlernen – am besten gemeinsam mit einem Erwachsenen.</p>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.lehrplanplus.bayern.de/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-blue" aria-hidden="true">🏫</span>
+          <span><strong>LehrplanPLUS Bayern</strong><small>Offizieller Lehrplan und Lernziele</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.isb.bayern.de/schularten/grundschule/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-yellow" aria-hidden="true">📋</span>
+          <span><strong>ISB Grundschule</strong><small>Unterrichtsmaterialien und Infos in Bayern</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.bycs.de/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-blue" aria-hidden="true">☁️</span>
+          <span><strong>BayernCloud Schule</strong><small>Digitale Werkzeuge für bayerische Schulen</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://anton.app/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-purple" aria-hidden="true">🎮</span>
+          <span><strong>ANTON</strong><small>Weitere Übungen und Lernspiele</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.zum.de/grundschule/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-green" aria-hidden="true">💡</span>
+          <span><strong>ZUM Grundschule</strong><small>Offene Lernideen und Unterrichtsmaterial</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="resource-note">Externe Seiten öffnen sich in einem neuen Tab. Bitte prüft dort die Eignung und Nutzungsrechte der einzelnen Materialien.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Mit Ruhe lernen. Mit Freude wachsen. <span aria-hidden="true">🌼</span></span>
+    <span>Dein Fortschritt bleibt auf diesem Gerät.</span>
+  </footer>
+
+  <dialog class="quiz-dialog" id="quiz-dialog" aria-labelledby="quiz-title">
+    <div class="quiz-shell">
+      <div class="quiz-top">
+        <span class="quiz-subject" id="quiz-subject"></span>
+        <button class="close-button" id="close-quiz" type="button" aria-label="Übung schließen">×</button>
+      </div>
+      <div class="quiz-progress-track" aria-hidden="true"><span id="quiz-progress-fill"></span></div>
+      <div class="quiz-content" id="quiz-content"></div>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="live-message" aria-live="polite"></div>
+</body>
+</html>
