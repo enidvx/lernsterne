@@ -12,7 +12,16 @@ const activities = [
     questions: [
       { prompt: "Mit welchem Buchstaben beginnt „Maus“?", visual: "🐭", answers: ["M", "S", "L"], correct: 0, hint: "Mmm-maus. Hörst du den Laut am Anfang?" },
       { prompt: "Mit welchem Buchstaben beginnt „Sonne“?", visual: "☀️", answers: ["B", "S", "T"], correct: 1, hint: "Sss-sonne. Hörst du den Laut am Anfang?" },
-      { prompt: "Mit welchem Buchstaben beginnt „Ball“?", visual: "⚽", answers: ["F", "P", "B"], correct: 2, hint: "B-b-ball. Hörst du den Laut am Anfang?" }
+      { prompt: "Mit welchem Buchstaben beginnt „Ball“?", visual: "⚽", answers: ["F", "P", "B"], correct: 2, hint: "B-b-ball. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Fisch“?", visual: "🐟", answers: ["W", "F", "S"], correct: 1, hint: "Fff-fisch. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Löwe“?", visual: "🦁", answers: ["L", "R", "N"], correct: 0, hint: "Lll-löwe. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Elefant“?", visual: "🐘", answers: ["A", "E", "I"], correct: 1, hint: "Eee-elefant. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Katze“?", visual: "🐈", answers: ["G", "K", "T"], correct: 1, hint: "K-k-katze. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Regen“?", visual: "🌧️", answers: ["R", "B", "S"], correct: 0, hint: "Rrr-regen. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Tisch“?", visual: "🪑", answers: ["D", "T", "F"], correct: 1, hint: "T-t-tisch. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Nase“?", visual: "👃", answers: ["M", "N", "L"], correct: 1, hint: "Nnn-nase. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Garten“?", visual: "🌻", answers: ["G", "K", "J"], correct: 0, hint: "G-g-garten. Hörst du den Laut am Anfang?" },
+      { prompt: "Mit welchem Buchstaben beginnt „Pferd“?", visual: "🐴", answers: ["B", "P", "F"], correct: 1, hint: "P-p-pferd. Hörst du den Laut am Anfang?" }
     ]
   },
   {
@@ -27,7 +36,15 @@ const activities = [
       { prompt: "Wie viele Silben hat das Wort „Banane“?", visual: "🍌", answers: ["1", "2", "3", "4"], correct: 2, hint: "Ba-na-ne – klatsche bei jedem Wortteil einmal." },
       { prompt: "Wie viele Silben hat „Tiger“?", visual: "🐯", answers: ["1", "2", "3", "4"], correct: 1, hint: "Ti-ger – klatsche bei jedem Wortteil einmal." },
       { prompt: "Wie viele Silben hat „Schokolade“?", visual: "🍫", answers: ["2", "3", "4", "5"], correct: 2, hint: "Scho-ko-la-de – klatsche bei jedem Wortteil einmal." },
-      { prompt: "Welches Wort hat zwei Silben?", visual: "👏 👏", answers: ["Haus", "Blume", "Elefant"], correct: 1, hint: "Sprich die Wörter langsam: Blu-me hat zwei Wortteile." }
+      { prompt: "Welches Wort hat zwei Silben?", visual: "👏 👏", answers: ["Haus", "Blume", "Elefant"], correct: 1, hint: "Sprich die Wörter langsam: Blu-me hat zwei Wortteile." },
+      { prompt: "Wie viele Silben hat „Kerze“?", visual: "🕯️", answers: ["1", "2", "3"], correct: 1, hint: "Ker-ze hat zwei Wortteile." },
+      { prompt: "Wie viele Silben hat „Tomate“?", visual: "🍅", answers: ["2", "3", "4"], correct: 1, hint: "To-ma-te hat drei Wortteile." },
+      { prompt: "Wie viele Silben hat „Krokodil“?", visual: "🐊", answers: ["2", "3", "4"], correct: 1, hint: "Kro-ko-dil hat drei Wortteile." },
+      { prompt: "Welches Wort hat drei Silben?", visual: "👏 👏 👏", answers: ["Sonne", "Tomate", "Schmetterling"], correct: 1, hint: "To-ma-te hat drei Silben." },
+      { prompt: "Wie viele Silben hat „Regenbogen“?", visual: "🌈", answers: ["3", "4", "5"], correct: 1, hint: "Re-gen-bo-gen hat vier Wortteile." },
+      { prompt: "Welches Wort hat nur eine Silbe?", visual: "👏", answers: ["Blume", "Hund", "Banane"], correct: 1, hint: "Hund ist ein kurzer Wortteil und hat eine Silbe." },
+      { prompt: "Wie viele Silben hat „Erdbeere“?", visual: "🍓", answers: ["2", "3", "4"], correct: 1, hint: "Erd-bee-re hat drei Wortteile." },
+      { prompt: "Welches Wort hat vier Silben?", visual: "👏 👏 👏 👏", answers: ["Schokolade", "Garten", "Fenster"], correct: 0, hint: "Scho-ko-la-de hat vier Silben." }
     ]
   },
   {
@@ -42,7 +59,15 @@ const activities = [
       { prompt: "Was reimt sich auf „Haus“?", visual: "🏠", answers: ["Maus", "Hund", "Baum"], correct: 0, hint: "Haus und Maus klingen am Ende gleich." },
       { prompt: "Welches Wort reimt sich auf „Sonne“?", visual: "☀️", answers: ["Tonne", "Wolke", "Regen"], correct: 0, hint: "Sonne und Tonne haben denselben Klang am Ende." },
       { prompt: "Was reimt sich auf „Ball“?", visual: "⚽", answers: ["Bett", "Fall", "Buch"], correct: 1, hint: "Ball und Fall klingen am Ende gleich." },
-      { prompt: "Welches Wort passt als Reim zu „Maus“?", visual: "🐭", answers: ["Laus", "Licht", "Mond"], correct: 0, hint: "Maus und Laus reimen sich." }
+      { prompt: "Welches Wort passt als Reim zu „Maus“?", visual: "🐭", answers: ["Laus", "Licht", "Mond"], correct: 0, hint: "Maus und Laus reimen sich." },
+      { prompt: "Was reimt sich auf „Hand“?", visual: "✋", answers: ["Wand", "Hund", "Hut"], correct: 0, hint: "Hand und Wand klingen am Ende gleich." },
+      { prompt: "Welches Wort reimt sich auf „Hase“?", visual: "🐰", answers: ["Nase", "Hose", "Hase"], correct: 0, hint: "Hase und Nase reimen sich." },
+      { prompt: "Was reimt sich auf „Stein“?", visual: "🪨", answers: ["Bein", "Stern", "Stuhl"], correct: 0, hint: "Stein und Bein haben denselben Endklang." },
+      { prompt: "Welches Wort reimt sich auf „Stern“?", visual: "⭐", answers: ["Kern", "Mond", "Nacht"], correct: 0, hint: "Stern und Kern reimen sich." },
+      { prompt: "Was reimt sich auf „Tanne“?", visual: "🌲", answers: ["Kanne", "Teller", "Tanne"], correct: 0, hint: "Tanne und Kanne klingen am Ende gleich." },
+      { prompt: "Welches Wort reimt sich auf „Licht“?", visual: "💡", answers: ["nicht", "Nacht", "Lampe"], correct: 0, hint: "Licht und nicht haben denselben Endklang." },
+      { prompt: "Was reimt sich auf „Bett“?", visual: "🛏️", answers: ["nett", "Buch", "Brot"], correct: 0, hint: "Bett und nett klingen am Ende gleich." },
+      { prompt: "Welches Wort reimt sich auf „Mund“?", visual: "👄", answers: ["Hund", "Hand", "Maus"], correct: 0, hint: "Mund und Hund reimen sich." }
     ]
   },
   {
@@ -57,7 +82,15 @@ const activities = [
       { prompt: "Welcher Buchstabe kommt im ABC nach A?", visual: "A  ·  ?", answers: ["B", "C", "D"], correct: 0, hint: "Das ABC beginnt A, B, C." },
       { prompt: "Welcher Buchstabe steht im ABC vor D?", visual: "C  ·  D", answers: ["A", "B", "C"], correct: 2, hint: "Zähle zurück: A, B, C, D." },
       { prompt: "Welches Wort steht im Wörterbuch zuerst?", visual: "ABC", answers: ["Ball", "Apfel", "Maus"], correct: 1, hint: "Im ABC kommt A vor B und M." },
-      { prompt: "Welcher Buchstabe kommt nach M?", visual: "L  ·  M  ·  ?", answers: ["L", "N", "O"], correct: 1, hint: "Im ABC folgt auf M der Buchstabe N." }
+      { prompt: "Welcher Buchstabe kommt nach M?", visual: "L  ·  M  ·  ?", answers: ["L", "N", "O"], correct: 1, hint: "Im ABC folgt auf M der Buchstabe N." },
+      { prompt: "Welcher Buchstabe kommt vor G?", visual: "?  ·  G", answers: ["E", "F", "H"], correct: 1, hint: "Im ABC stehen E, F, G hintereinander." },
+      { prompt: "Welcher Buchstabe kommt nach R?", visual: "Q  ·  R  ·  ?", answers: ["S", "T", "P"], correct: 0, hint: "Nach R kommt im ABC der Buchstabe S." },
+      { prompt: "Welches Wort steht zuerst im Wörterbuch: Brot, Biene oder Ball?", visual: "ABC", answers: ["Brot", "Biene", "Ball"], correct: 2, hint: "Alle beginnen mit B. Danach kommt A vor I und R." },
+      { prompt: "Welches Wort steht zuerst im Wörterbuch: Auto, Apfel oder Ameise?", visual: "ABC", answers: ["Auto", "Apfel", "Ameise"], correct: 2, hint: "Alle beginnen mit A. Danach kommt M vor P und U." },
+      { prompt: "Welcher Buchstabe liegt zwischen P und R?", visual: "P  ·  ?  ·  R", answers: ["O", "Q", "S"], correct: 1, hint: "Im ABC stehen P, Q und R nacheinander." },
+      { prompt: "Welcher Buchstabe kommt direkt vor K?", visual: "J  ·  K", answers: ["I", "J", "L"], correct: 1, hint: "J steht im ABC direkt vor K." },
+      { prompt: "Welches Wort steht im Wörterbuch zuletzt?", visual: "ABC", answers: ["Zebra", "Apfel", "Maus"], correct: 0, hint: "Z kommt im ABC nach A und M." },
+      { prompt: "Welcher Buchstabe liegt zwischen T und V?", visual: "T  ·  ?  ·  V", answers: ["S", "U", "W"], correct: 1, hint: "Im ABC stehen T, U und V nacheinander." }
     ]
   },
   {
@@ -69,10 +102,18 @@ const activities = [
     description: "Finde Menschen, Tiere, Pflanzen und Dinge.",
     icon: "🏷️",
     questions: [
-      { prompt: "Welches Wort ist ein Namenwort?", visual: "🐈", answers: ["schnell", "Katze", "laufen"], correct: 1, hint: "Eine Katze ist ein Tier. Namenwörter werden großgeschrieben." },
-      { prompt: "Welches Wort ist ein Namenwort?", visual: "🌳", answers: ["Baum", "grün", "wachsen"], correct: 0, hint: "Ein Baum ist eine Pflanze und ein Namenwort." },
+      { prompt: "Welches Wort ist ein Namenwort: schnell, Katze oder laufen?", visual: "🐈", answers: ["schnell", "Katze", "laufen"], correct: 1, hint: "Eine Katze ist ein Tier. Namenwörter werden großgeschrieben." },
+      { prompt: "Welches Wort ist ein Namenwort: Baum, grün oder wachsen?", visual: "🌳", answers: ["Baum", "grün", "wachsen"], correct: 0, hint: "Ein Baum ist eine Pflanze und ein Namenwort." },
       { prompt: "Welcher Artikel passt: ___ Ball?", visual: "⚽", answers: ["der", "die", "das"], correct: 0, hint: "Man sagt: der Ball." },
-      { prompt: "Welcher Artikel passt: ___ Blume?", visual: "🌷", answers: ["der", "die", "das"], correct: 1, hint: "Man sagt: die Blume." }
+      { prompt: "Welcher Artikel passt: ___ Blume?", visual: "🌷", answers: ["der", "die", "das"], correct: 1, hint: "Man sagt: die Blume." },
+      { prompt: "Welches Wort ist ein Namenwort: rennen, schnell oder Schule?", visual: "🏃", answers: ["rennen", "schnell", "Schule"], correct: 2, hint: "Eine Schule ist ein Ort und ein Namenwort." },
+      { prompt: "Welches Wort ist ein Namenwort: Mädchen, spielen oder fröhlich?", visual: "👧", answers: ["Mädchen", "spielen", "fröhlich"], correct: 0, hint: "Ein Mädchen ist eine Person. Namenwörter schreibt man groß." },
+      { prompt: "Welcher Artikel passt: ___ Haus?", visual: "🏠", answers: ["der", "die", "das"], correct: 2, hint: "Man sagt: das Haus." },
+      { prompt: "Welcher Artikel passt: ___ Hund?", visual: "🐕", answers: ["der", "die", "das"], correct: 0, hint: "Man sagt: der Hund." },
+      { prompt: "Welches Wort ist ein Namenwort: regnen, Regen oder nass?", visual: "🌧️", answers: ["regnen", "Regen", "nass"], correct: 1, hint: "Der Regen ist ein Namenwort und wird großgeschrieben." },
+      { prompt: "Welcher Artikel passt: ___ Apfel?", visual: "🍎", answers: ["der", "die", "das"], correct: 0, hint: "Man sagt: der Apfel." },
+      { prompt: "Welches Wort ist ein Namenwort: blühen, gelb oder Blume?", visual: "🌼", answers: ["blühen", "gelb", "Blume"], correct: 2, hint: "Eine Blume ist eine Pflanze und ein Namenwort." },
+      { prompt: "Welcher Artikel passt: ___ Kind?", visual: "🧒", answers: ["der", "die", "das"], correct: 2, hint: "Man sagt: das Kind." }
     ]
   },
   {
@@ -87,7 +128,15 @@ const activities = [
       { prompt: "Welches Zeichen passt ans Ende einer Frage?", visual: "Wie heißt du __", answers: [".", "?", "!"], correct: 1, hint: "Eine Frage endet mit einem Fragezeichen." },
       { prompt: "Welches Wort beginnt im Satz groß?", visual: "___ spielt im Garten.", answers: ["lena", "Lena", "spielt"], correct: 1, hint: "Das erste Wort im Satz beginnt mit einem Großbuchstaben." },
       { prompt: "Was passt? „Der Hund ___ laut.“", visual: "🐶", answers: ["bellt", "blau", "Hund"], correct: 0, hint: "Ein Hund kann bellen." },
-      { prompt: "Welches Satzzeichen passt? „Das macht Spaß__“", visual: "😄", answers: [".", "?", ","], correct: 0, hint: "Das ist eine Aussage. Am Ende steht ein Punkt." }
+      { prompt: "Welches Satzzeichen passt? „Das macht Spaß__“", visual: "😄", answers: [".", "?", ","], correct: 0, hint: "Das ist eine Aussage. Am Ende steht ein Punkt." },
+      { prompt: "Welches Zeichen passt ans Ende dieses Ausrufs?", visual: "Vorsicht __", answers: [".", "!", "?"], correct: 1, hint: "Ein Ausruf kann mit einem Ausrufezeichen enden." },
+      { prompt: "Welches Wort passt? „Die Kinder ___ im Hof.“", visual: "🧒 🧒", answers: ["spielen", "blau", "Tisch"], correct: 0, hint: "Kinder können im Hof spielen." },
+      { prompt: "Welches Wort beginnt einen Satz richtig?", visual: "___ malt ein Bild.", answers: ["mila", "Mila", "malt"], correct: 1, hint: "Am Satzanfang schreibt man den ersten Buchstaben groß." },
+      { prompt: "Welches Satzzeichen fehlt? „Wo ist mein Ball__“", visual: "⚽", answers: [".", "?", "!"], correct: 1, hint: "Der Satz fragt nach etwas und braucht ein Fragezeichen." },
+      { prompt: "Welches Wort passt? „Der Vogel ___ im Baum.“", visual: "🐦", answers: ["sitzt", "grün", "Teller"], correct: 0, hint: "Ein Vogel kann im Baum sitzen." },
+      { prompt: "Welches Wort ist ein Tunwort? „Lina ___ eine Suppe.“", visual: "🥣", answers: ["isst", "warm", "Löffel"], correct: 0, hint: "Isst sagt, was Lina tut." },
+      { prompt: "Wie beginnt dieser Satz richtig? „___ hund bellt.“", visual: "🐕", answers: ["der", "Der", "DER"], correct: 1, hint: "Der Satz beginnt mit einem großen D." },
+      { prompt: "Welches Zeichen passt? „Hurra__ Wir haben gewonnen!“", visual: "🎉", answers: [".", "?", "!"], correct: 2, hint: "Hurra ist ein Ausruf. Dazu passt das Ausrufezeichen." }
     ]
   },
   {
@@ -102,7 +151,15 @@ const activities = [
       { prompt: "Lena trägt einen roten Schal. Welche Farbe hat ihr Schal?", visual: "🧣", answers: ["blau", "rot", "gelb"], correct: 1, hint: "Im Satz steht: Lena trägt einen roten Schal." },
       { prompt: "Tom füttert morgens seinen Hamster. Wann füttert Tom ihn?", visual: "🐹", answers: ["morgens", "abends", "nachts"], correct: 0, hint: "Lies noch einmal: Tom füttert morgens." },
       { prompt: "Es regnet. Mia nimmt einen Schirm mit. Warum nimmt sie den Schirm?", visual: "🌧️ ☂️", answers: ["Damit sie trocken bleibt", "Damit sie schneller läuft", "Damit es schneit"], correct: 0, hint: "Ein Schirm schützt vor dem Regen." },
-      { prompt: "Auf dem Tisch liegen zwei Äpfel. Ben legt einen dazu. Wie viele liegen nun dort?", visual: "🍎 🍎 + 🍎", answers: ["zwei", "drei", "vier"], correct: 1, hint: "Zähle die zwei Äpfel und den einen dazu." }
+      { prompt: "Auf dem Tisch liegen zwei Äpfel. Ben legt einen dazu. Wie viele liegen nun dort?", visual: "🍎 🍎 + 🍎", answers: ["zwei", "drei", "vier"], correct: 1, hint: "Zähle die zwei Äpfel und den einen dazu." },
+      { prompt: "Mia hat einen blauen und einen grünen Stift. Welche Farbe hat der zweite Stift?", visual: "🖊️", answers: ["rot", "grün", "gelb"], correct: 1, hint: "Im Text steht: Der zweite Stift ist grün." },
+      { prompt: "Paul liest ein Buch vor dem Schlafengehen. Wann liest Paul?", visual: "📖 🌙", answers: ["Vor dem Schlafengehen", "Beim Frühstück", "In der Schule"], correct: 0, hint: "Im Satz steht, dass Paul vor dem Schlafengehen liest." },
+      { prompt: "Im Garten wachsen drei Tulpen. Zwei sind rot und eine ist gelb. Wie viele Tulpen sind gelb?", visual: "🌷 🌷 🌷", answers: ["eine", "zwei", "drei"], correct: 0, hint: "Im Text steht: Eine Tulpe ist gelb." },
+      { prompt: "Der Hund heißt Flocke und schläft in seinem Korb. Wie heißt der Hund?", visual: "🐕", answers: ["Bello", "Flocke", "Rex"], correct: 1, hint: "Der Hund heißt Flocke." },
+      { prompt: "Es ist kalt und windig. Sara zieht eine Mütze an. Warum?", visual: "🧢", answers: ["Damit ihr Kopf warm bleibt", "Damit sie besser hören kann", "Damit es regnet"], correct: 0, hint: "Eine Mütze hält den Kopf warm." },
+      { prompt: "Noah packt sein Pausenbrot in den Rucksack. Wo ist das Brot danach?", visual: "🎒", answers: ["Im Rucksack", "Auf dem Dach", "Im Schuh"], correct: 0, hint: "Noah legt das Brot in seinen Rucksack." },
+      { prompt: "Zuerst gießt Lea die Blumen. Danach spielt sie im Garten. Was macht Lea zuerst?", visual: "🪴 ➜ 🛝", answers: ["Sie spielt", "Sie gießt die Blumen", "Sie geht schlafen"], correct: 1, hint: "Zuerst gießt Lea die Blumen." },
+      { prompt: "Ben hat einen Bruder und eine Schwester. Wie viele Geschwister hat Ben?", visual: "👦 👧", answers: ["eins", "zwei", "drei"], correct: 1, hint: "Ein Bruder und eine Schwester sind zwei Geschwister." }
     ]
   },
   {
@@ -117,7 +174,15 @@ const activities = [
       { prompt: "Wie viele Äpfel sind das?", visual: "🍎 🍎 🍎 🍎", answers: ["3", "4", "5"], correct: 1, hint: "Zeige mit dem Finger auf jeden Apfel und zähle mit." },
       { prompt: "Wie viele Sterne siehst du?", visual: "⭐ ⭐ ⭐ ⭐ ⭐ ⭐", answers: ["5", "6", "7"], correct: 1, hint: "Zähle die Sterne langsam – jeder zählt nur einmal." },
       { prompt: "Wie viele Fische sind im Teich?", visual: "🐟 🐟 🐟 🐟 🐟 🐟 🐟", answers: ["6", "7", "8"], correct: 1, hint: "Zähle die Fische der Reihe nach." },
-      { prompt: "Welche Zahl kommt nach 14?", visual: "12  ·  13  ·  14  ·  ?", answers: ["13", "15", "17"], correct: 1, hint: "Zähle nach 14 noch einen Schritt weiter." }
+      { prompt: "Welche Zahl kommt nach 14?", visual: "12  ·  13  ·  14  ·  ?", answers: ["13", "15", "17"], correct: 1, hint: "Zähle nach 14 noch einen Schritt weiter." },
+      { prompt: "Welche Zahl siehst du hier?", visual: "1 Zehner und 2 Einer", answers: ["12", "21", "3"], correct: 0, hint: "Ein Zehner sind 10. Dazu kommen 2 Einer: 12." },
+      { prompt: "Wie heißt die Zahl 15 als Wort?", visual: "15", answers: ["fünfzehn", "fünf", "zwanzig"], correct: 0, hint: "Die Zahl 15 heißt fünfzehn." },
+      { prompt: "Welche Zahl fehlt? 8, 9, __, 11", visual: "8  ·  9  ·  ?  ·  11", answers: ["7", "10", "12"], correct: 1, hint: "Nach 9 kommt 10 und danach 11." },
+      { prompt: "Wie viele Finger sind an einer Hand?", visual: "✋", answers: ["4", "5", "6"], correct: 1, hint: "Zähle die Finger an einer Hand: Es sind fünf." },
+      { prompt: "Welche Zahl kommt direkt vor 20?", visual: "18  ·  19  ·  20", answers: ["18", "19", "21"], correct: 1, hint: "Die Zahl vor 20 ist 19." },
+      { prompt: "Wie viele Punkte sind das?", visual: "🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴", answers: ["8", "9", "10"], correct: 1, hint: "Zähle jeden Punkt einmal: Es sind neun." },
+      { prompt: "Welche Zahl liegt zwischen 16 und 18?", visual: "16  ·  ?  ·  18", answers: ["15", "17", "19"], correct: 1, hint: "Nach 16 kommt 17 und dann 18." },
+      { prompt: "Welche Zahl passt zu „acht“?", visual: "acht", answers: ["6", "8", "10"], correct: 1, hint: "Acht wird mit der Ziffer 8 geschrieben." }
     ]
   },
   {
@@ -132,7 +197,15 @@ const activities = [
       { prompt: "Welche Zahl ist größer?", visual: "7  oder  4", answers: ["4", "7", "Beide gleich"], correct: 1, hint: "Zähle weiter: Auf 4 folgen 5, 6 und 7." },
       { prompt: "Welche Zahl ist kleiner?", visual: "2  oder  9", answers: ["2", "9", "Beide gleich"], correct: 0, hint: "Die 2 kommt vor der 9." },
       { prompt: "Welche Zahl liegt zwischen 5 und 7?", visual: "5  ·  ?  ·  7", answers: ["4", "6", "8"], correct: 1, hint: "Zähle der Reihe nach: 5, 6, 7." },
-      { prompt: "Was ist mehr: 8 Murmeln oder 6 Murmeln?", visual: "🔵🔵🔵🔵🔵🔵🔵🔵", answers: ["6 Murmeln", "8 Murmeln", "Gleich viel"], correct: 1, hint: "Acht ist größer als sechs." }
+      { prompt: "Was ist mehr: 8 Murmeln oder 6 Murmeln?", visual: "🔵🔵🔵🔵🔵🔵🔵🔵", answers: ["6 Murmeln", "8 Murmeln", "Gleich viel"], correct: 1, hint: "Acht ist größer als sechs." },
+      { prompt: "Welche Zahl ist kleiner: 12 oder 15?", visual: "12  oder  15", answers: ["12", "15", "Beide gleich"], correct: 0, hint: "12 kommt im Zahlenstrahl vor 15." },
+      { prompt: "Setze das passende Zeichen ein: 6 __ 9", visual: "6  ?  9", answers: ["<", ">", "="], correct: 0, hint: "6 ist kleiner als 9. Das Zeichen zeigt zur kleineren Zahl." },
+      { prompt: "Setze das passende Zeichen ein: 14 __ 11", visual: "14  ?  11", answers: ["<", ">", "="], correct: 1, hint: "14 ist größer als 11." },
+      { prompt: "Welche Zahl ist genauso groß wie 10?", visual: "10  und  ?", answers: ["9", "10", "11"], correct: 1, hint: "Die Zahl 10 ist gleich groß wie 10." },
+      { prompt: "Welche Menge ist kleiner?", visual: "🍐 🍐 🍐  oder  🍐 🍐 🍐 🍐 🍐", answers: ["3 Birnen", "5 Birnen", "Gleich viele"], correct: 0, hint: "Drei Birnen sind weniger als fünf." },
+      { prompt: "Welche dieser Zahlen ist größer als 17?", visual: "17  ·  ?", answers: ["16", "18", "12"], correct: 1, hint: "18 kommt nach 17 und ist deshalb größer." },
+      { prompt: "Setze das passende Zeichen ein: 8 __ 8", visual: "8  ?  8", answers: ["<", ">", "="], correct: 2, hint: "Beide Zahlen sind gleich. Dafür steht das Gleichheitszeichen." },
+      { prompt: "Wer hat weniger Bausteine: 9 oder 7?", visual: "🧱", answers: ["9 Bausteine", "7 Bausteine", "Gleich viele"], correct: 1, hint: "7 ist kleiner als 9." }
     ]
   },
   {
@@ -147,7 +220,15 @@ const activities = [
       { prompt: "Welche Zahl kommt vor 10?", visual: "9  ·  10  ·  11", answers: ["8", "9", "11"], correct: 1, hint: "Der Vorgänger ist die Zahl direkt davor." },
       { prompt: "Welche Zahl kommt nach 16?", visual: "15  ·  16  ·  ?", answers: ["15", "17", "18"], correct: 1, hint: "Zähle von 16 einen Schritt weiter." },
       { prompt: "Welche Zahl liegt genau zwischen 11 und 13?", visual: "11  ·  ?  ·  13", answers: ["10", "12", "14"], correct: 1, hint: "Auf 11 folgt 12 und dann 13." },
-      { prompt: "Was ist der Vorgänger von 20?", visual: "?  ·  20", answers: ["18", "19", "21"], correct: 1, hint: "Eine Zahl vor 20 steht 19." }
+      { prompt: "Was ist der Vorgänger von 20?", visual: "?  ·  20", answers: ["18", "19", "21"], correct: 1, hint: "Eine Zahl vor 20 steht 19." },
+      { prompt: "Was ist der Nachfolger von 8?", visual: "8  ·  ?", answers: ["7", "9", "10"], correct: 1, hint: "Eine Zahl nach 8 steht 9." },
+      { prompt: "Was ist der Vorgänger von 14?", visual: "?  ·  14", answers: ["12", "13", "15"], correct: 1, hint: "Eine Zahl vor 14 steht 13." },
+      { prompt: "Welche Zahl liegt zwischen 17 und 19?", visual: "17  ·  ?  ·  19", answers: ["16", "18", "20"], correct: 1, hint: "Auf 17 folgt 18 und dann 19." },
+      { prompt: "Ergänze die Zahlenreihe: 4, 5, 6, __", visual: "4  ·  5  ·  6  ·  ?", answers: ["7", "8", "9"], correct: 0, hint: "Die Zahlen steigen immer um eins." },
+      { prompt: "Welche Zahl kommt direkt nach 19?", visual: "18  ·  19  ·  ?", answers: ["18", "20", "21"], correct: 1, hint: "Nach 19 kommt 20." },
+      { prompt: "Welche Zahl liegt genau zwischen 6 und 8?", visual: "6  ·  ?  ·  8", answers: ["5", "7", "9"], correct: 1, hint: "Die Zahl zwischen 6 und 8 ist 7." },
+      { prompt: "Welche Zahl passt an die markierte Stelle?", visual: "?  ·  11  ·  12", answers: ["10", "11", "13"], correct: 0, hint: "Die Zahlenreihe zählt in Einer-Schritten: 10, 11, 12." },
+      { prompt: "Ergänze rückwärts: 15, 14, __, 12", visual: "15  ·  14  ·  ?  ·  12", answers: ["13", "11", "16"], correct: 0, hint: "Beim Rückwärtszählen kommt nach 14 die 13." }
     ]
   },
   {
@@ -162,7 +243,15 @@ const activities = [
       { prompt: "Du hast 3 Murmeln und bekommst 2 dazu. Wie viele sind es?", visual: "🔵 🔵 🔵  +  🔵 🔵", answers: ["4", "5", "6"], correct: 1, hint: "Zähle erst die drei Murmeln, dann noch zwei weiter." },
       { prompt: "Was ist 4 + 3?", visual: "4  +  3  =  ?", answers: ["6", "7", "8"], correct: 1, hint: "Starte bei der 4 und zähle drei Schritte weiter." },
       { prompt: "Auf dem Ast sitzen 5 Vögel. 2 kommen dazu. Wie viele sind es jetzt?", visual: "🐦 🐦 🐦 🐦 🐦  +  🐦 🐦", answers: ["6", "7", "8"], correct: 1, hint: "Fünf Vögel – und zähle noch zwei dazu." },
-      { prompt: "Was ist 8 + 5?", visual: "8  +  5  =  ?", answers: ["12", "13", "14"], correct: 1, hint: "Rechne erst bis 10 und zähle dann noch weiter." }
+      { prompt: "Was ist 8 + 5?", visual: "8  +  5  =  ?", answers: ["12", "13", "14"], correct: 1, hint: "Rechne erst bis 10 und zähle dann noch weiter." },
+      { prompt: "Was ist 6 + 2?", visual: "6  +  2  =  ?", answers: ["7", "8", "9"], correct: 1, hint: "Zähle von 6 noch zwei Schritte weiter." },
+      { prompt: "Was ist 7 + 5?", visual: "7  +  5  =  ?", answers: ["11", "12", "13"], correct: 1, hint: "Zähle fünf Schritte nach der 7 weiter." },
+      { prompt: "Was ist 9 + 4?", visual: "9  +  4  =  ?", answers: ["12", "13", "14"], correct: 1, hint: "Ergänze erst bis 10 und zähle dann drei weiter." },
+      { prompt: "Was ist 6 + 6?", visual: "6  +  6  =  ?", answers: ["11", "12", "13"], correct: 1, hint: "Doppelt sechs ist zwölf." },
+      { prompt: "Was ist 10 + 7?", visual: "10  +  7  =  ?", answers: ["16", "17", "18"], correct: 1, hint: "Zehn und sieben sind siebzehn." },
+      { prompt: "Was ist 9 + 9?", visual: "9  +  9  =  ?", answers: ["17", "18", "19"], correct: 1, hint: "Doppelt neun ist achtzehn." },
+      { prompt: "Was ist 12 + 3?", visual: "12  +  3  =  ?", answers: ["14", "15", "16"], correct: 1, hint: "Zähle von 12 drei Schritte weiter." },
+      { prompt: "Was ist 8 + 8?", visual: "8  +  8  =  ?", answers: ["15", "16", "17"], correct: 1, hint: "Doppelt acht ist sechzehn." }
     ]
   },
   {
@@ -177,7 +266,15 @@ const activities = [
       { prompt: "Du hast 5 Kekse und isst 2. Wie viele bleiben?", visual: "🍪 🍪 🍪 🍪 🍪  −  🍪 🍪", answers: ["2", "3", "4"], correct: 1, hint: "Nimm zwei von fünf weg. Zähle die übrigen." },
       { prompt: "Was ist 9 − 4?", visual: "9  −  4  =  ?", answers: ["4", "5", "6"], correct: 1, hint: "Zähle von 9 vier Schritte zurück." },
       { prompt: "Auf dem Zaun sitzen 7 Vögel. 3 fliegen weg. Wie viele bleiben?", visual: "🐦 🐦 🐦 🐦 🐦 🐦 🐦", answers: ["3", "4", "5"], correct: 1, hint: "Rechne 7 minus 3." },
-      { prompt: "Was ist 13 − 3?", visual: "13  −  3  =  ?", answers: ["9", "10", "11"], correct: 1, hint: "Gehe von 13 drei Schritte zurück." }
+      { prompt: "Was ist 13 − 3?", visual: "13  −  3  =  ?", answers: ["9", "10", "11"], correct: 1, hint: "Gehe von 13 drei Schritte zurück." },
+      { prompt: "Was ist 11 − 5?", visual: "11  −  5  =  ?", answers: ["5", "6", "7"], correct: 1, hint: "Gehe von 11 fünf Schritte zurück." },
+      { prompt: "Was ist 14 − 4?", visual: "14  −  4  =  ?", answers: ["9", "10", "11"], correct: 1, hint: "Nimm vier Einer von 14 weg." },
+      { prompt: "Was ist 16 − 7?", visual: "16  −  7  =  ?", answers: ["8", "9", "10"], correct: 1, hint: "Rechne 16 minus 7." },
+      { prompt: "Was ist 12 − 6?", visual: "12  −  6  =  ?", answers: ["5", "6", "7"], correct: 1, hint: "Die Hälfte von 12 ist 6." },
+      { prompt: "Was ist 18 − 9?", visual: "18  −  9  =  ?", answers: ["8", "9", "10"], correct: 1, hint: "Wenn du 9 von 18 wegnimmst, bleiben 9." },
+      { prompt: "Was ist 20 − 5?", visual: "20  −  5  =  ?", answers: ["14", "15", "16"], correct: 1, hint: "Gehe von 20 fünf Schritte zurück." },
+      { prompt: "Was ist 15 − 8?", visual: "15  −  8  =  ?", answers: ["6", "7", "8"], correct: 1, hint: "Rechne 15 minus 8." },
+      { prompt: "Was ist 17 − 10?", visual: "17  −  10  =  ?", answers: ["6", "7", "8"], correct: 1, hint: "Nimm einen Zehner von 17 weg. Es bleiben 7." }
     ]
   },
   {
@@ -192,7 +289,15 @@ const activities = [
       { prompt: "5 + ? = 10", visual: "5  +  ?  =  10", answers: ["4", "5", "6"], correct: 1, hint: "Fünf und fünf ergeben zusammen zehn." },
       { prompt: "7 + ? = 10", visual: "7  +  ?  =  10", answers: ["2", "3", "4"], correct: 1, hint: "Zähle von 7 noch drei Schritte bis 10." },
       { prompt: "Welche Aufgabe ergibt 10?", visual: "🔟", answers: ["6 + 3", "8 + 2", "5 + 4"], correct: 1, hint: "Acht und zwei sind zusammen zehn." },
-      { prompt: "10 − 4 = ?", visual: "🔟  −  4  =  ?", answers: ["5", "6", "7"], correct: 1, hint: "Wenn du von zehn vier wegnimmst, bleiben sechs." }
+      { prompt: "10 − 4 = ?", visual: "🔟  −  4  =  ?", answers: ["5", "6", "7"], correct: 1, hint: "Wenn du von zehn vier wegnimmst, bleiben sechs." },
+      { prompt: "1 + ? = 10", visual: "1  +  ?  =  10", answers: ["8", "9", "10"], correct: 1, hint: "Ein und neun sind zusammen zehn." },
+      { prompt: "2 + ? = 10", visual: "2  +  ?  =  10", answers: ["7", "8", "9"], correct: 1, hint: "Zwei und acht ergeben zehn." },
+      { prompt: "3 + ? = 10", visual: "3  +  ?  =  10", answers: ["6", "7", "8"], correct: 1, hint: "Drei und sieben ergeben zehn." },
+      { prompt: "4 + ? = 10", visual: "4  +  ?  =  10", answers: ["5", "6", "7"], correct: 1, hint: "Vier und sechs ergeben zehn." },
+      { prompt: "9 + ? = 10", visual: "9  +  ?  =  10", answers: ["0", "1", "2"], correct: 1, hint: "Von 9 bis 10 ist es noch ein Schritt." },
+      { prompt: "Was fehlt? 6 + __ = 10", visual: "6  +  ?  =  10", answers: ["4", "5", "6"], correct: 0, hint: "Sechs und vier sind zusammen zehn." },
+      { prompt: "10 − 7 = ?", visual: "10  −  7  =  ?", answers: ["2", "3", "4"], correct: 1, hint: "Wenn du sieben von zehn wegnimmst, bleiben drei." },
+      { prompt: "Was fehlt? 10 = 8 + __", visual: "10  =  8  +  ?", answers: ["1", "2", "3"], correct: 1, hint: "Acht und zwei sind zusammen zehn." }
     ]
   },
   {
@@ -207,7 +312,15 @@ const activities = [
       { prompt: "Welche Form hat drei Ecken?", visual: "△  ◯  □", answers: ["Kreis", "Dreieck", "Quadrat"], correct: 1, hint: "Ein Dreieck hat drei Ecken." },
       { prompt: "Welche Form hat keine Ecken?", visual: "◯", answers: ["Kreis", "Dreieck", "Rechteck"], correct: 0, hint: "Ein Kreis ist rund und hat keine Ecken." },
       { prompt: "Was kommt als Nächstes? 🔴 🔵 🔴 🔵 ?", visual: "🔴 🔵 🔴 🔵  ?", answers: ["🔴", "🔵", "🟡"], correct: 0, hint: "Rot und Blau wechseln sich immer ab." },
-      { prompt: "Ein Rechteck hat vier Ecken. Wie viele Ecken hat ein Quadrat?", visual: "□", answers: ["3", "4", "5"], correct: 1, hint: "Ein Quadrat hat wie ein Rechteck vier Ecken." }
+      { prompt: "Ein Rechteck hat vier Ecken. Wie viele Ecken hat ein Quadrat?", visual: "□", answers: ["3", "4", "5"], correct: 1, hint: "Ein Quadrat hat wie ein Rechteck vier Ecken." },
+      { prompt: "Welche Form hat vier gleich lange Seiten?", visual: "□  ▭  △", answers: ["Quadrat", "Rechteck", "Dreieck"], correct: 0, hint: "Beim Quadrat sind alle vier Seiten gleich lang." },
+      { prompt: "Wie viele Seiten hat ein Dreieck?", visual: "△", answers: ["2", "3", "4"], correct: 1, hint: "Drei Seiten bilden ein Dreieck." },
+      { prompt: "Was kommt als Nächstes? 🟡 🟡 🟢 🟡 🟡 🟢 ?", visual: "🟡 🟡 🟢  ·  🟡 🟡 🟢  ·  ?", answers: ["🟡", "🟢", "🔵"], correct: 0, hint: "Das Muster ist zweimal Gelb, dann Grün." },
+      { prompt: "Welche Form sieht aus wie ein Fenster?", visual: "▭  ◯  △", answers: ["Rechteck", "Kreis", "Dreieck"], correct: 0, hint: "Viele Fenster haben die Form eines Rechtecks." },
+      { prompt: "Wie viele Ecken hat ein Rechteck?", visual: "▭", answers: ["3", "4", "5"], correct: 1, hint: "Ein Rechteck hat vier Ecken." },
+      { prompt: "Was kommt als Nächstes? 🔺 🔵 🔺 🔵 ?", visual: "🔺 🔵 🔺 🔵  ?", answers: ["🔺", "🔵", "🟢"], correct: 0, hint: "Dreieck und Kreis wechseln sich ab." },
+      { prompt: "Welche Form ist rund?", visual: "◯  □  △", answers: ["Kreis", "Quadrat", "Dreieck"], correct: 0, hint: "Ein Kreis ist rund und hat keine Ecken." },
+      { prompt: "Wie viele Ecken hat ein Kreis?", visual: "◯", answers: ["0", "2", "4"], correct: 0, hint: "Ein Kreis hat keine Ecken." }
     ]
   },
   {
@@ -219,10 +332,18 @@ const activities = [
     description: "Vergleiche Längen, Uhrzeiten und Geldbeträge.",
     icon: "📏",
     questions: [
-      { prompt: "Was ist länger?", visual: "✏️  oder  📏", answers: ["Ein Bleistift", "Ein Lineal", "Gleich lang"], correct: 1, hint: "Ein Lineal ist meist länger als ein Bleistift." },
+      { prompt: "Was ist kürzer?", visual: "30 cm  oder  1 m", answers: ["30 cm", "1 m", "Beide gleich lang"], correct: 0, hint: "30 Zentimeter sind kürzer als 1 Meter." },
       { prompt: "Welche Uhrzeit zeigt eine Uhr mit kleinem Zeiger auf 3 und großem Zeiger auf 12?", visual: "🕒", answers: ["3 Uhr", "12 Uhr", "6 Uhr"], correct: 0, hint: "Der kleine Zeiger zeigt die Stunde: Es ist 3 Uhr." },
       { prompt: "Du hast 1 Euro. Ein Apfel kostet 50 Cent. Reicht das Geld?", visual: "€1  ·  50 ct", answers: ["Ja", "Nein", "Das kann man nicht wissen"], correct: 0, hint: "Ein Euro sind 100 Cent, also mehr als 50 Cent." },
-      { prompt: "Was ist länger?", visual: "30 cm  oder  1 m", answers: ["30 cm", "1 m", "Beide gleich lang"], correct: 1, hint: "Ein Meter sind 100 Zentimeter." }
+      { prompt: "Was ist länger?", visual: "30 cm  oder  1 m", answers: ["30 cm", "1 m", "Beide gleich lang"], correct: 1, hint: "Ein Meter sind 100 Zentimeter." },
+      { prompt: "Welche Einheit passt, wenn du die Länge eines Bleistifts misst?", visual: "✏️", answers: ["Zentimeter", "Kilogramm", "Liter"], correct: 0, hint: "Kleine Längen misst man oft in Zentimetern." },
+      { prompt: "Wie viele Cent sind ein Euro?", visual: "1 € = ? ct", answers: ["10", "50", "100"], correct: 2, hint: "Ein Euro besteht aus 100 Cent." },
+      { prompt: "Du hast 2 Euro. Ein Heft kostet 1 Euro. Wie viel bleibt übrig?", visual: "2 €  −  1 €", answers: ["1 Euro", "2 Euro", "3 Euro"], correct: 0, hint: "Zwei Euro minus einen Euro ist ein Euro." },
+      { prompt: "Welche Uhrzeit zeigt eine Uhr mit kleinem Zeiger auf 6 und großem Zeiger auf 12?", visual: "🕕", answers: ["6 Uhr", "12 Uhr", "3 Uhr"], correct: 0, hint: "Der kleine Zeiger zeigt auf die 6: Es ist 6 Uhr." },
+      { prompt: "Was ist schwerer?", visual: "Ein voller Rucksack oder ein leerer Rucksack", answers: ["Der volle Rucksack", "Der leere Rucksack", "Beide gleich schwer"], correct: 0, hint: "Ein voller Rucksack enthält Dinge und ist deshalb schwerer." },
+      { prompt: "Welche Länge ist kürzer?", visual: "10 cm  oder  20 cm", answers: ["10 cm", "20 cm", "Beide gleich lang"], correct: 0, hint: "10 Zentimeter sind weniger als 20 Zentimeter." },
+      { prompt: "Du kaufst einen Ball für 3 Euro und bezahlst mit 5 Euro. Wie viel Geld bekommst du zurück?", visual: "5 €  −  3 €", answers: ["1 Euro", "2 Euro", "3 Euro"], correct: 1, hint: "Fünf Euro minus drei Euro sind zwei Euro." },
+      { prompt: "Was misst man am besten in Litern?", visual: "🥛", answers: ["Wasser in einer Flasche", "Die Höhe eines Stuhls", "Die Zeit bis zur Pause"], correct: 0, hint: "Liter messen, wie viel Flüssigkeit in etwas ist." }
     ]
   },
   {
@@ -237,7 +358,15 @@ const activities = [
       { prompt: "Im Nest liegen 4 Eier. Ein Vogel legt noch 2 dazu. Wie viele Eier sind es?", visual: "🥚 🥚 🥚 🥚  +  🥚 🥚", answers: ["5", "6", "7"], correct: 1, hint: "Rechne 4 plus 2." },
       { prompt: "Nina hat 10 Sticker und verschenkt 3. Wie viele hat sie noch?", visual: "⭐ × 10  −  3", answers: ["6", "7", "8"], correct: 1, hint: "Rechne 10 minus 3." },
       { prompt: "Im Bus sitzen 6 Kinder. An der Haltestelle steigen 4 ein. Wie viele sind es nun?", visual: "🚌  6  +  4", answers: ["9", "10", "11"], correct: 1, hint: "Rechne 6 plus 4." },
-      { prompt: "Es stehen 8 Becher auf dem Tisch. 2 werden weggeräumt. Wie viele bleiben?", visual: "🥤 × 8  −  2", answers: ["5", "6", "7"], correct: 1, hint: "Rechne 8 minus 2." }
+      { prompt: "Es stehen 8 Becher auf dem Tisch. 2 werden weggeräumt. Wie viele bleiben?", visual: "🥤 × 8  −  2", answers: ["5", "6", "7"], correct: 1, hint: "Rechne 8 minus 2." },
+      { prompt: "Im Korb liegen 5 Birnen. Mama legt 3 dazu. Wie viele sind es jetzt?", visual: "🍐 × 5  +  3", answers: ["7", "8", "9"], correct: 1, hint: "Rechne 5 plus 3." },
+      { prompt: "Auf dem Spielplatz sind 9 Kinder. 4 gehen nach Hause. Wie viele bleiben?", visual: "🛝  9  −  4", answers: ["4", "5", "6"], correct: 1, hint: "Rechne 9 minus 4." },
+      { prompt: "Lukas sammelt 7 Kastanien und findet noch 6. Wie viele hat er?", visual: "🌰  7  +  6", answers: ["12", "13", "14"], correct: 1, hint: "Rechne 7 plus 6." },
+      { prompt: "Im Regal stehen 12 Bücher. 2 werden ausgeliehen. Wie viele bleiben?", visual: "📚  12  −  2", answers: ["9", "10", "11"], correct: 1, hint: "Rechne 12 minus 2." },
+      { prompt: "Eine Bäckerin backt 8 Brötchen am Morgen und 5 am Nachmittag. Wie viele backt sie?", visual: "🥖  8  +  5", answers: ["12", "13", "14"], correct: 1, hint: "Rechne 8 plus 5." },
+      { prompt: "Im Aquarium schwimmen 15 Fische. 3 schwimmen in ein anderes Becken. Wie viele bleiben?", visual: "🐟  15  −  3", answers: ["11", "12", "13"], correct: 1, hint: "Rechne 15 minus 3." },
+      { prompt: "Jana hat 6 rote und 7 blaue Stifte. Wie viele Stifte hat sie insgesamt?", visual: "🖍️  6  +  7", answers: ["12", "13", "14"], correct: 1, hint: "Rechne 6 plus 7." },
+      { prompt: "Auf dem Teller liegen 14 Kekse. Die Familie isst 5. Wie viele bleiben?", visual: "🍪  14  −  5", answers: ["8", "9", "10"], correct: 1, hint: "Rechne 14 minus 5." }
     ]
   },
   {
@@ -252,7 +381,15 @@ const activities = [
       { prompt: "Wie viele Zehner stecken in 40?", visual: "40 = ? Zehner", answers: ["2", "4", "40"], correct: 1, hint: "40 besteht aus vier Zehnern." },
       { prompt: "Welche Zahl besteht aus 3 Zehnern und 5 Einern?", visual: "3 Zehner + 5 Einer", answers: ["35", "53", "305"], correct: 0, hint: "Drei Zehner sind 30. Dazu kommen 5 Einer." },
       { prompt: "Was ist 20 + 10?", visual: "20  +  10  =  ?", answers: ["30", "21", "40"], correct: 0, hint: "Ein Zehner mehr als 20 ist 30." },
-      { prompt: "Welche Zahl kommt nach 69?", visual: "68  ·  69  ·  ?", answers: ["68", "70", "79"], correct: 1, hint: "Nach 69 kommt 70." }
+      { prompt: "Welche Zahl kommt nach 69?", visual: "68  ·  69  ·  ?", answers: ["68", "70", "79"], correct: 1, hint: "Nach 69 kommt 70." },
+      { prompt: "Wie viele Einer stecken in 46?", visual: "46 = 4 Zehner und ? Einer", answers: ["4", "6", "40"], correct: 1, hint: "Bei 46 zeigen die Einer auf die letzte Ziffer: 6." },
+      { prompt: "Welche Zahl besteht aus 5 Zehnern und 2 Einern?", visual: "5 Zehner + 2 Einer", answers: ["25", "52", "502"], correct: 1, hint: "Fünf Zehner sind 50. Dazu kommen 2 Einer: 52." },
+      { prompt: "Was ist 30 + 20?", visual: "30  +  20  =  ?", answers: ["40", "50", "60"], correct: 1, hint: "Drei Zehner und zwei Zehner sind fünf Zehner." },
+      { prompt: "Was ist 60 − 10?", visual: "60  −  10  =  ?", answers: ["40", "50", "70"], correct: 1, hint: "Wenn du einen Zehner von 60 wegnimmst, bleiben 50." },
+      { prompt: "Welche Zahl ist größer: 38 oder 83?", visual: "38  oder  83", answers: ["38", "83", "Beide gleich"], correct: 1, hint: "83 hat acht Zehner. 38 hat nur drei Zehner." },
+      { prompt: "Welche Zahl kommt vor 50?", visual: "48  ·  49  ·  50", answers: ["48", "49", "51"], correct: 1, hint: "49 kommt direkt vor 50." },
+      { prompt: "Was ist 25 + 3?", visual: "25  +  3  =  ?", answers: ["27", "28", "29"], correct: 1, hint: "Zähle von 25 drei Einer weiter." },
+      { prompt: "Was ist 47 − 5?", visual: "47  −  5  =  ?", answers: ["41", "42", "43"], correct: 1, hint: "Nimm fünf Einer von 47 weg: Es bleiben 42." }
     ]
   },
   {
@@ -266,7 +403,16 @@ const activities = [
     questions: [
       { prompt: "Welche Jahreszeit kommt nach dem Winter?", visual: "❄️  ➜  ?", answers: ["Frühling", "Sommer", "Herbst"], correct: 0, hint: "Nach dem Winter wird es wärmer und die Blumen blühen." },
       { prompt: "In welcher Jahreszeit fallen viele Blätter von den Bäumen?", visual: "🍂", answers: ["Frühling", "Sommer", "Herbst"], correct: 2, hint: "Die Blätter werden bunt, bevor es kalt wird." },
-      { prompt: "Wann ist es oft warm und wir können lange draußen spielen?", visual: "☀️ 🏖️", answers: ["Winter", "Sommer", "Herbst"], correct: 1, hint: "In dieser Jahreszeit gibt es oft Sonnenschein und Ferien." }
+      { prompt: "Wann ist es oft warm und wir können lange draußen spielen?", visual: "☀️ 🏖️", answers: ["Winter", "Sommer", "Herbst"], correct: 1, hint: "In dieser Jahreszeit gibt es oft Sonnenschein und Ferien." },
+      { prompt: "Welche Jahreszeit kommt nach dem Sommer?", visual: "☀️  ➜  ?", answers: ["Frühling", "Herbst", "Winter"], correct: 1, hint: "Nach dem Sommer kommt der Herbst." },
+      { prompt: "In welcher Jahreszeit blühen viele Blumen?", visual: "🌷 🌼", answers: ["Frühling", "Herbst", "Winter"], correct: 0, hint: "Im Frühling wird es wärmer und viele Pflanzen blühen." },
+      { prompt: "Welche Jahreszeit ist oft die kälteste?", visual: "❄️", answers: ["Sommer", "Winter", "Frühling"], correct: 1, hint: "Im Winter ist es oft kalt und manchmal fällt Schnee." },
+      { prompt: "Was tragen viele Menschen im Winter draußen?", visual: "🧣 🧤", answers: ["Mütze und Schal", "Badehose", "Sonnenhut allein"], correct: 0, hint: "Warme Kleidung schützt vor der Kälte." },
+      { prompt: "In welcher Jahreszeit werden viele Blätter bunt?", visual: "🍁 🍂", answers: ["Herbst", "Frühling", "Sommer"], correct: 0, hint: "Im Herbst verfärben sich viele Blätter." },
+      { prompt: "Wann sind Tage oft besonders lang und sonnig?", visual: "🌞", answers: ["Im Sommer", "Im Winter", "Im Herbst"], correct: 0, hint: "Im Sommer ist es oft lange hell und warm." },
+      { prompt: "Welche Jahreszeit kommt vor dem Winter?", visual: "?  ➜  ❄️", answers: ["Herbst", "Frühling", "Sommer"], correct: 0, hint: "Auf den Herbst folgt der Winter." },
+      { prompt: "Was kann im Frühling an Bäumen wachsen?", visual: "🌳", answers: ["Neue Blätter", "Schneemänner", "Eiszapfen"], correct: 0, hint: "Im Frühling treiben viele Bäume neue Blätter." },
+      { prompt: "Welche Jahreszeit folgt auf den Winter?", visual: "❄️  ➜  ?", answers: ["Frühling", "Herbst", "Sommer"], correct: 0, hint: "Nach dem Winter beginnt der Frühling." }
     ]
   },
   {
@@ -280,7 +426,16 @@ const activities = [
     questions: [
       { prompt: "Was hilft einer Pflanze beim Wachsen?", visual: "🌱", answers: ["Wasser und Licht", "Schokolade", "Spielzeug"], correct: 0, hint: "Eine Pflanze braucht etwas zu trinken und Sonnenlicht." },
       { prompt: "Welcher Teil der Pflanze ist meistens unter der Erde?", visual: "🌷", answers: ["Die Blüte", "Die Wurzel", "Das Blatt"], correct: 1, hint: "Die Wurzel hält die Pflanze fest und nimmt Wasser auf." },
-      { prompt: "Was können wir tun, damit eine Pflanze gut wächst?", visual: "🪴", answers: ["Sie gießen", "Sie in den Schrank stellen", "Sie mit Papier zudecken"], correct: 0, hint: "Pflanzen brauchen regelmäßig Wasser und einen hellen Platz." }
+      { prompt: "Was können wir tun, damit eine Pflanze gut wächst?", visual: "🪴", answers: ["Sie gießen", "Sie in den Schrank stellen", "Sie mit Papier zudecken"], correct: 0, hint: "Pflanzen brauchen regelmäßig Wasser und einen hellen Platz." },
+      { prompt: "Welcher Pflanzenteil nimmt Wasser aus dem Boden auf?", visual: "🌱", answers: ["Die Wurzel", "Die Blüte", "Die Frucht"], correct: 0, hint: "Die Wurzeln nehmen Wasser aus dem Boden auf." },
+      { prompt: "Welcher Pflanzenteil ist oft grün und fängt Licht ein?", visual: "🍃", answers: ["Das Blatt", "Die Wurzel", "Der Samen"], correct: 0, hint: "Die Blätter bekommen Licht und sind oft grün." },
+      { prompt: "Was wächst bei vielen Pflanzen aus einer Blüte?", visual: "🌼 ➜ ?", answers: ["Eine Frucht mit Samen", "Ein Stein", "Ein Schuh"], correct: 0, hint: "Aus vielen Blüten entstehen Früchte mit Samen." },
+      { prompt: "Was braucht ein Samen zum Keimen?", visual: "🌰 ➜ 🌱", answers: ["Wasser und Wärme", "Schokolade", "Plastik"], correct: 0, hint: "Wasser und Wärme helfen vielen Samen beim Keimen." },
+      { prompt: "Womit kann eine Pflanze Wasser aus dem Boden aufnehmen?", visual: "🌱", answers: ["Mit den Wurzeln", "Mit den Blütenblättern", "Mit den Früchten"], correct: 0, hint: "Die Wurzeln nehmen Wasser aus dem Boden auf." },
+      { prompt: "Was braucht eine Pflanze, um ihre Nahrung herzustellen?", visual: "☀️ 💧 🌿", answers: ["Licht, Wasser und Luft", "Schokolade und Spielzeug", "Sand und Papier"], correct: 0, hint: "Mit Licht, Wasser und Kohlendioxid aus der Luft kann eine Pflanze Zucker herstellen." },
+      { prompt: "Was passiert mit einer Pflanze, wenn sie lange kein Wasser bekommt?", visual: "🪴", answers: ["Sie kann welken", "Sie bekommt Räder", "Sie wird aus Metall"], correct: 0, hint: "Ohne Wasser kann eine Pflanze welk werden." },
+      { prompt: "Wo wächst ein Löwenzahn häufig?", visual: "🌼", answers: ["Auf einer Wiese", "Im Kühlschrank", "Unter einem Schreibtisch"], correct: 0, hint: "Löwenzahn wächst oft auf Wiesen und an Wegrändern." },
+      { prompt: "Was kann aus einem Samenkorn wachsen?", visual: "🌰 ➜ ?", answers: ["Eine neue Pflanze", "Ein Fahrrad", "Ein Stein"], correct: 0, hint: "Ein Samenkorn kann keimen und zu einer Pflanze wachsen." }
     ]
   },
   {
@@ -295,7 +450,15 @@ const activities = [
       { prompt: "Mit welchem Körperteil hören wir Musik?", visual: "🎵", answers: ["Ohren", "Nase", "Knie"], correct: 0, hint: "Unsere Ohren helfen uns beim Hören." },
       { prompt: "Welcher Sinn hilft dir, eine Blume zu riechen?", visual: "🌼", answers: ["Sehen", "Riechen", "Schmecken"], correct: 1, hint: "Mit der Nase können wir Gerüche wahrnehmen." },
       { prompt: "Womit schmecken wir süße Erdbeeren?", visual: "🍓", answers: ["Mit der Zunge", "Mit den Ohren", "Mit den Händen"], correct: 0, hint: "Die Zunge hilft uns beim Schmecken." },
-      { prompt: "Was schützt deinen Kopf beim Fahrradfahren?", visual: "🚲", answers: ["Ein Helm", "Ein Schal", "Ein Handschuh"], correct: 0, hint: "Ein gut sitzender Helm schützt den Kopf." }
+      { prompt: "Was schützt deinen Kopf beim Fahrradfahren?", visual: "🚲", answers: ["Ein Helm", "Ein Schal", "Ein Handschuh"], correct: 0, hint: "Ein gut sitzender Helm schützt den Kopf." },
+      { prompt: "Mit welchem Körperteil sehen wir einen Regenbogen?", visual: "🌈", answers: ["Mit den Augen", "Mit den Ohren", "Mit den Knien"], correct: 0, hint: "Unsere Augen helfen uns beim Sehen." },
+      { prompt: "Womit fühlen wir, ob etwas weich ist?", visual: "🧸", answers: ["Mit der Haut", "Mit den Ohren", "Mit der Nase"], correct: 0, hint: "Mit der Haut und den Händen können wir Dinge ertasten." },
+      { prompt: "Welcher Sinn hilft dir, eine Glocke zu hören?", visual: "🔔", answers: ["Hören", "Riechen", "Schmecken"], correct: 0, hint: "Mit den Ohren nehmen wir Geräusche wahr." },
+      { prompt: "Was hilft dir, eine Blume anzuschauen?", visual: "🌷", answers: ["Die Augen", "Die Zunge", "Die Ohren"], correct: 0, hint: "Mit den Augen können wir die Blume sehen." },
+      { prompt: "Welcher Körperteil hilft beim Kauen?", visual: "🥕", answers: ["Die Zähne", "Die Ohren", "Die Finger"], correct: 0, hint: "Mit den Zähnen zerkleinern wir unser Essen." },
+      { prompt: "Womit kannst du den Duft einer Orange wahrnehmen?", visual: "🍊", answers: ["Mit der Nase", "Mit dem Knie", "Mit dem Ellbogen"], correct: 0, hint: "Die Nase hilft beim Riechen." },
+      { prompt: "Was solltest du beim Radfahren auf dem Kopf tragen?", visual: "🚴", answers: ["Einen passenden Helm", "Eine Krone", "Einen Schal über den Augen"], correct: 0, hint: "Ein passender Fahrradhelm schützt den Kopf." },
+      { prompt: "Welcher Sinn hilft dir, den Geschmack von Apfel zu erkennen?", visual: "🍎", answers: ["Schmecken", "Hören", "Sehen"], correct: 0, hint: "Mit der Zunge können wir schmecken." }
     ]
   },
   {
@@ -310,7 +473,15 @@ const activities = [
       { prompt: "Welches Tier lebt in einem Bienenstock?", visual: "🐝", answers: ["Biene", "Frosch", "Eichhörnchen"], correct: 0, hint: "Bienen leben gemeinsam in einem Bienenstock." },
       { prompt: "Welches Tier lebt oft in einem Bau unter der Erde?", visual: "🦊", answers: ["Fuchs", "Ente", "Schmetterling"], correct: 0, hint: "Ein Fuchs kann in einem Bau wohnen." },
       { prompt: "Welches Tier lebt im Teich und kann quaken?", visual: "💧", answers: ["Frosch", "Katze", "Pferd"], correct: 0, hint: "Frösche leben am und im Wasser und quaken." },
-      { prompt: "Was braucht ein Haustier jeden Tag?", visual: "🐕", answers: ["Wasser und Pflege", "Süßigkeiten", "Einen Fernseher"], correct: 0, hint: "Tiere brauchen Wasser, Futter und gute Pflege." }
+      { prompt: "Was braucht ein Haustier jeden Tag?", visual: "🐕", answers: ["Wasser und Pflege", "Süßigkeiten", "Einen Fernseher"], correct: 0, hint: "Tiere brauchen Wasser, Futter und gute Pflege." },
+      { prompt: "Wo baut ein Vogel oft sein Nest?", visual: "🐦", answers: ["In einem Baum oder Busch", "Unter Wasser", "In einem Schuh"], correct: 0, hint: "Viele Vögel bauen ihre Nester in Bäumen oder Büschen." },
+      { prompt: "Welches Tier lebt im Wald und sammelt Nüsse?", visual: "🌰", answers: ["Eichhörnchen", "Goldfisch", "Kuh"], correct: 0, hint: "Eichhörnchen leben oft im Wald und sammeln Nüsse." },
+      { prompt: "Was frisst ein Kaninchen gern?", visual: "🐇", answers: ["Heu und Kräuter", "Schokolade", "Plastik"], correct: 0, hint: "Kaninchen fressen Pflanzen wie Heu und Kräuter." },
+      { prompt: "Welches Tier kann fliegen und hat Federn?", visual: "🪶", answers: ["Ein Vogel", "Ein Frosch", "Ein Igel"], correct: 0, hint: "Vögel haben Federn und viele können fliegen." },
+      { prompt: "Wo lebt ein Regenwurm meistens?", visual: "🪱", answers: ["In feuchter Erde", "Auf einer Wolke", "Im Vogelnest"], correct: 0, hint: "Regenwürmer leben im Boden." },
+      { prompt: "Was macht ein Igel im Winter häufig?", visual: "🦔 ❄️", answers: ["Er hält Winterschlaf", "Er baut ein Boot", "Er fliegt nach Afrika"], correct: 0, hint: "Igel halten im Winter häufig Winterschlaf." },
+      { prompt: "Welches Tier lebt auf einem Bauernhof und gibt Milch?", visual: "🐄", answers: ["Eine Kuh", "Ein Fuchs", "Ein Spatz"], correct: 0, hint: "Kühe können Milch geben." },
+      { prompt: "Wie kannst du einem Hund zeigen, dass du vorsichtig bist?", visual: "🐕", answers: ["Ruhig bleiben und erst fragen", "Am Schwanz ziehen", "Laut erschrecken"], correct: 0, hint: "Frage die Besitzerin oder den Besitzer und verhalte dich ruhig." }
     ]
   },
   {
@@ -325,7 +496,15 @@ const activities = [
       { prompt: "Wo überquerst du eine Straße am sichersten?", visual: "🚸", answers: ["Am Zebrastreifen", "Zwischen Autos", "Hinter einem Bus"], correct: 0, hint: "Nutze einen Zebrastreifen oder eine Ampel und achte auf den Verkehr." },
       { prompt: "Was machst du vor dem Überqueren der Straße?", visual: "👀 ↔️", answers: ["Stehen bleiben und in beide Richtungen schauen", "Augen schließen", "Losrennen"], correct: 0, hint: "Halte an, schaue mehrmals nach links und rechts und geh nur los, wenn die Straße frei ist." },
       { prompt: "Was bedeutet das rote Licht an der Fußgängerampel?", visual: "🔴 🚦", answers: ["Warten", "Schnell laufen", "Umkehren und rennen"], correct: 0, hint: "Bei Rot bleibst du stehen und wartest." },
-      { prompt: "Wo gehst du als Fußgängerin oder Fußgänger?", visual: "🚶", answers: ["Auf dem Gehweg", "Auf der Fahrbahnmitte", "Auf dem Radweg"], correct: 0, hint: "Benutze den Gehweg und bleib aufmerksam." }
+      { prompt: "Wo gehst du als Fußgängerin oder Fußgänger?", visual: "🚶", answers: ["Auf dem Gehweg", "Auf der Fahrbahnmitte", "Auf dem Radweg"], correct: 0, hint: "Benutze den Gehweg und bleib aufmerksam." },
+      { prompt: "Was bedeutet das grüne Licht an der Fußgängerampel?", visual: "🟢 🚦", answers: ["Du darfst gehen, wenn der Weg frei ist", "Du musst immer rennen", "Du sollst umkehren"], correct: 0, hint: "Bei Grün darfst du gehen, aber achte trotzdem auf den Verkehr." },
+      { prompt: "Wie bist du in der Dämmerung besser zu sehen?", visual: "🌙 🚶", answers: ["Mit heller oder reflektierender Kleidung", "Mit dunkler Kleidung", "Wenn du die Augen schließt"], correct: 0, hint: "Helle und reflektierende Dinge machen dich sichtbarer." },
+      { prompt: "Was machst du, wenn ein Ball auf die Straße rollt?", visual: "⚽ ➜ 🛣️", answers: ["Anhalten und einen Erwachsenen um Hilfe bitten", "Sofort hinterherlaufen", "Die Straße entlangrennen"], correct: 0, hint: "Lauf nie einfach auf die Straße. Bitte einen Erwachsenen um Hilfe." },
+      { prompt: "Wo wartest du an einer Straße am sichersten?", visual: "🚶  🛣️", answers: ["Mit Abstand zum Fahrbahnrand", "Direkt auf der Fahrbahn", "Hinter einem fahrenden Auto"], correct: 0, hint: "Warte auf dem Gehweg mit Abstand zur Straße." },
+      { prompt: "Was solltest du vor einer Einfahrt beachten?", visual: "🚗 ↗️", answers: ["Autos können herausfahren", "Dort fahren nie Autos", "Du darfst dort spielen"], correct: 0, hint: "Achte an Einfahrten auf Autos, die hinein- oder herausfahren." },
+      { prompt: "Was ist beim Fahrradfahren wichtig?", visual: "🚲", answers: ["Ein passender Helm und ein verkehrssicheres Rad", "Freihändig fahren", "Auf dem Gehweg schnell fahren"], correct: 0, hint: "Ein Helm und ein verkehrssicheres Fahrrad helfen, dich zu schützen." },
+      { prompt: "Wie überquerst du die Straße an einer Ampel?", visual: "🚦", answers: ["Bei Grün und nachdem du geschaut hast", "Bei Rot, wenn kein Auto hupt", "Ohne stehen zu bleiben"], correct: 0, hint: "Warte auf Grün und achte trotzdem auf abbiegende Fahrzeuge." },
+      { prompt: "Warum bleibst du am Zebrastreifen zuerst stehen?", visual: "🚸", answers: ["Damit du schauen und auf Fahrzeuge achten kannst", "Damit du den Autos zuwinkst", "Damit du den Ball wirfst"], correct: 0, hint: "Halte an und gehe erst los, wenn die Fahrzeuge angehalten haben und es sicher ist." }
     ]
   },
   {
@@ -340,7 +519,15 @@ const activities = [
       { prompt: "Wann solltest du deine Hände waschen?", visual: "👐", answers: ["Vor dem Essen", "Nie", "Nur im Winter"], correct: 0, hint: "Saubere Hände vor dem Essen helfen, gesund zu bleiben." },
       { prompt: "Was hilft deinen Zähnen?", visual: "🦷", answers: ["Zweimal täglich putzen", "Viele Süßigkeiten", "Nie putzen"], correct: 0, hint: "Regelmäßiges Zähneputzen hält die Zähne sauber." },
       { prompt: "Was ist ein guter Durstlöscher?", visual: "🥤", answers: ["Wasser", "Limonade", "Sirup"], correct: 0, hint: "Wasser löscht den Durst gut." },
-      { prompt: "Was hilft deinem Körper, sich auszuruhen?", visual: "🌙", answers: ["Genug Schlaf", "Die ganze Nacht spielen", "Das Frühstück auslassen"], correct: 0, hint: "Schlaf gibt deinem Körper Zeit, sich zu erholen." }
+      { prompt: "Was hilft deinem Körper, sich auszuruhen?", visual: "🌙", answers: ["Genug Schlaf", "Die ganze Nacht spielen", "Das Frühstück auslassen"], correct: 0, hint: "Schlaf gibt deinem Körper Zeit, sich zu erholen." },
+      { prompt: "Wie lange solltest du deine Zähne ungefähr putzen?", visual: "🪥", answers: ["Etwa zwei Minuten", "Zwei Sekunden", "Eine Stunde"], correct: 0, hint: "Gründliches Zähneputzen dauert ungefähr zwei Minuten." },
+      { prompt: "Was ist eine gute Wahl für ein Pausenfrühstück?", visual: "🍎 🥪", answers: ["Obst und ein Brot", "Nur Süßigkeiten", "Gar nichts trinken"], correct: 0, hint: "Ein abwechslungsreiches Frühstück gibt Energie." },
+      { prompt: "Was machst du nach dem Spielen draußen vor dem Essen?", visual: "👐 🍽️", answers: ["Hände waschen", "Die Hände nicht anschauen", "Mit schmutzigen Händen essen"], correct: 0, hint: "Wasche deine Hände, bevor du isst." },
+      { prompt: "Warum ist Bewegung gut für den Körper?", visual: "🏃", answers: ["Sie hält den Körper fit", "Sie macht die Zähne schmutzig", "Sie ersetzt Schlaf"], correct: 0, hint: "Bewegung tut dem Körper gut und macht ihn kräftiger." },
+      { prompt: "Was solltest du tun, wenn du Durst hast?", visual: "💧", answers: ["Wasser trinken", "Nichts trinken", "Nur Bonbons essen"], correct: 0, hint: "Wasser ist ein guter Durstlöscher." },
+      { prompt: "Wann ist Händewaschen besonders wichtig?", visual: "🤧 👐", answers: ["Nach dem Naseputzen", "Nur vor dem Urlaub", "Nie"], correct: 0, hint: "Nach dem Naseputzen solltest du deine Hände waschen." },
+      { prompt: "Was schützt deine Haut an einem sonnigen Tag?", visual: "☀️", answers: ["Sonnencreme und ein schattiger Platz", "Lange in die Sonne schauen", "Eine dicke Wintermütze über den Augen"], correct: 0, hint: "Sonnencreme, Kleidung und Schatten schützen die Haut." },
+      { prompt: "Was hilft, damit du dich gut konzentrieren kannst?", visual: "📚", answers: ["Pausen und genug Schlaf", "Die ganze Nacht wach bleiben", "Den ganzen Tag nichts trinken"], correct: 0, hint: "Pausen, Schlaf und Trinken helfen beim Lernen." }
     ]
   }
 ];

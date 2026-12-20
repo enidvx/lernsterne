@@ -1,6 +1,8 @@
 "use strict";
 
 const storageKey = "klasse-eins-progress-v1";
+const questionSetStorageKey = "klasse-eins-question-set-v1";
+const questionsPerRound = 4;
 const activityGrid = document.querySelector("#activity-grid");
 const quizDialog = document.querySelector("#quiz-dialog");
 const quizContent = document.querySelector("#quiz-content");
@@ -8,10 +10,88 @@ const quizSubject = document.querySelector("#quiz-subject");
 const quizProgressFill = document.querySelector("#quiz-progress-fill");
 const liveMessage = document.querySelector("#live-message");
 let activeActivity = null;
+let activeQuestions = [];
 let questionIndex = 0;
 let correctAnswers = 0;
 let answered = false;
 let progress = loadProgress();
+let sessionSeed = loadSessionSeed();
+let questionSets = buildQuestionSets(sessionSeed);
+
+function createSessionSeed() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function loadSessionSeed() {
+  try {
+    const stored = sessionStorage.getItem(questionSetStorageKey);
+    if (stored) return stored;
+    const seed = createSessionSeed();
+    sessionStorage.setItem(questionSetStorageKey, seed);
+    return seed;
+  } catch (error) {
+    console.warn("Frageauswahl konnte nicht gespeichert werden.", error);
+    return createSessionSeed();
+  }
+}
+
+function createRandom(seed) {
+  let state = 2166136261;
+  for (const character of seed) {
+    state ^= character.charCodeAt(0);
+    state = Math.imul(state, 16777619);
+  }
+  return () => {
+    state += 0x6d2b79f5;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function selectQuestions(activity, seed) {
+  const random = createRandom(`${seed}:${activity.id}`);
+  const shuffled = [...activity.questions];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled
+    .slice(0, Math.min(questionsPerRound, shuffled.length))
+    .map((question) => {
+      const answerOrder = question.answers.map((_, index) => index);
+      const shuffleAnswers = createRandom(`${seed}:${activity.id}:${question.prompt}`);
+      for (let index = answerOrder.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(shuffleAnswers() * (index + 1));
+        [answerOrder[index], answerOrder[swapIndex]] = [answerOrder[swapIndex], answerOrder[index]];
+      }
+      return {
+        ...question,
+        answers: answerOrder.map((index) => question.answers[index]),
+        correct: answerOrder.indexOf(question.correct)
+      };
+    });
+}
+
+function buildQuestionSets(seed) {
+  return Object.fromEntries(activities.map((activity) => [
+    activity.id,
+    selectQuestions(activity, seed)
+  ]));
+}
+
+function reshuffleQuestionSets() {
+  sessionSeed = createSessionSeed();
+  try {
+    sessionStorage.setItem(questionSetStorageKey, sessionSeed);
+  } catch (error) {
+    console.warn("Neue Frageauswahl konnte nicht gespeichert werden.", error);
+  }
+  questionSets = buildQuestionSets(sessionSeed);
+  renderActivities(document.querySelector(".subject-tab.is-active").dataset.filter);
+  liveMessage.textContent = "Die Fragen wurden neu gemischt.";
+}
 
 function loadProgress() {
   try {
@@ -21,7 +101,7 @@ function loadProgress() {
       scores: Object.fromEntries(
         activities
           .filter((activity) => Number.isInteger(scores[activity.id]) && scores[activity.id] >= 0)
-          .map((activity) => [activity.id, Math.min(scores[activity.id], activity.questions.length)])
+          .map((activity) => [activity.id, Math.min(scores[activity.id], questionsPerRound)])
       )
     };
   } catch (error) {
@@ -73,7 +153,7 @@ function createActivityCard(activity) {
     <span class="card-description">${activity.description}</span>
     <span class="card-level">${activity.level}</span>
     <span class="card-bottom">
-      <span class="card-meta">${activity.questions.length} kleine Fragen · ca. 2 Min.</span>
+      <span class="card-meta">${questionsPerRound} Fragen pro Runde · ca. 2 Min.</span>
       <span class="card-cta">Los geht's <span class="arrow" aria-hidden="true">→</span></span>
     </span>`;
   const title = document.createElement("h3");
@@ -85,6 +165,7 @@ function createActivityCard(activity) {
 
 function startActivity(activity) {
   activeActivity = activity;
+  activeQuestions = questionSets[activity.id];
   questionIndex = 0;
   correctAnswers = 0;
   answered = false;
@@ -94,13 +175,13 @@ function startActivity(activity) {
 }
 
 function showQuestion() {
-  const question = activeActivity.questions[questionIndex];
+  const question = activeQuestions[questionIndex];
   answered = false;
-  quizProgressFill.style.width = `${(questionIndex / activeActivity.questions.length) * 100}%`;
+  quizProgressFill.style.width = `${(questionIndex / activeQuestions.length) * 100}%`;
 
   const count = document.createElement("p");
   count.className = "question-count";
-  count.textContent = `Frage ${questionIndex + 1} von ${activeActivity.questions.length}`;
+  count.textContent = `Frage ${questionIndex + 1} von ${activeQuestions.length}`;
   const heading = document.createElement("h2");
   heading.id = "quiz-title";
   heading.textContent = question.prompt;
@@ -129,7 +210,7 @@ function showQuestion() {
   const next = document.createElement("button");
   next.type = "button";
   next.className = "quiz-next";
-  next.textContent = questionIndex === activeActivity.questions.length - 1 ? "Fertig!" : "Weiter";
+  next.textContent = questionIndex === activeQuestions.length - 1 ? "Fertig!" : "Weiter";
   next.disabled = true;
   next.addEventListener("click", nextQuestion);
 
@@ -157,7 +238,7 @@ function selectAnswer(index, selectedButton, answerGroup, question) {
 }
 
 function nextQuestion() {
-  if (questionIndex < activeActivity.questions.length - 1) {
+  if (questionIndex < activeQuestions.length - 1) {
     questionIndex += 1;
     showQuestion();
     return;
@@ -178,16 +259,16 @@ function showResult() {
   const emoji = document.createElement("div");
   emoji.className = "result-emoji";
   emoji.setAttribute("aria-hidden", "true");
-  emoji.textContent = correctAnswers === activeActivity.questions.length ? "🏆" : correctAnswers > 0 ? "🌟" : "🌱";
+  emoji.textContent = correctAnswers === activeQuestions.length ? "🏆" : correctAnswers > 0 ? "🌟" : "🌱";
   const heading = document.createElement("h2");
   heading.id = "quiz-title";
-  heading.textContent = correctAnswers === activeActivity.questions.length ? "Alles richtig!" : "Gut geübt!";
+  heading.textContent = correctAnswers === activeQuestions.length ? "Alles richtig!" : "Gut geübt!";
   const description = document.createElement("p");
-  description.textContent = `Du hast ${correctAnswers} von ${activeActivity.questions.length} Fragen richtig. ${correctAnswers === activeActivity.questions.length ? "Du bist ein echter Lernprofi!" : "Übung macht dich jeden Tag sicherer."}`;
+  description.textContent = `Du hast ${correctAnswers} von ${activeQuestions.length} Fragen richtig. ${correctAnswers === activeQuestions.length ? "Du bist ein echter Lernprofi!" : "Übung macht dich jeden Tag sicherer."}`;
   const stars = document.createElement("div");
   stars.className = "result-stars";
   stars.setAttribute("aria-label", `${correctAnswers} Sterne verdient`);
-  stars.textContent = `${"★".repeat(correctAnswers)}${"☆".repeat(activeActivity.questions.length - correctAnswers)}`;
+  stars.textContent = `${"★".repeat(correctAnswers)}${"☆".repeat(activeQuestions.length - correctAnswers)}`;
   const close = document.createElement("button");
   close.type = "button";
   close.className = "quiz-next";
@@ -195,7 +276,7 @@ function showResult() {
   close.addEventListener("click", () => quizDialog.close());
   result.append(emoji, heading, description, stars, close);
   quizContent.replaceChildren(result);
-  liveMessage.textContent = `Übung geschafft. ${correctAnswers} von ${activeActivity.questions.length} Fragen richtig.`;
+  liveMessage.textContent = `Übung geschafft. ${correctAnswers} von ${activeQuestions.length} Fragen richtig.`;
 }
 
 document.querySelectorAll(".subject-tab").forEach((tab) => {
@@ -210,6 +291,7 @@ document.querySelectorAll(".subject-tab").forEach((tab) => {
 });
 
 document.querySelector("#close-quiz").addEventListener("click", () => quizDialog.close());
+document.querySelector("#reshuffle-questions").addEventListener("click", reshuffleQuestionSets);
 quizDialog.addEventListener("click", (event) => {
   if (event.target === quizDialog) quizDialog.close();
 });
