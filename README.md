@@ -20,6 +20,11 @@ The question selection is stored only for the current browser tab session. Reloa
 
 The page uses system fonts and does not load scripts, fonts, or other assets from third-party servers.
 
+You can test a demo version of it here: https://lopaben.mooo.com/lernsterne/
+
+Note: url may not always be accessible and subject to change.
+
+
 Example screenshots:
 
 ![Main Page](/screenshots/lernsterne-1.png?raw=true "LernSterne Main Page")
