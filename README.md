@@ -19,3 +19,9 @@ The activities practise a broad selection of foundational first-grade skills, bu
 The question selection is stored only for the current browser tab session. Reloading keeps the same selection; choosing “Neue Auswahl” creates a different one. Closing the tab ends that session.
 
 The page uses system fonts and does not load scripts, fonts, or other assets from third-party servers.
+
+Example screenshots:
+
+![Main Page](/screenshots/lernsterne-1.png?raw=true "LernSterne Main Page")
+
+![Question1](/screenshots/lernsterne-2.png?raw=true "Question1")
