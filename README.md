@@ -30,4 +30,8 @@ Example screenshots:
 
 ![Main Page](/screenshots/lernsterne-1.png?raw=true "LernSterne Main Page")
 
-![Question1](/screenshots/lernsterne-2.png?raw=true "Question1")
+![Klasse 1](/screenshots/lernsterne-2.png?raw=true "Klasse 1")
+
+![Klasse 2](/screenshots/lernsterne-3.png?raw=true "Klasse 2")
+
+
