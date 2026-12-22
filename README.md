@@ -27,15 +27,12 @@ The page uses system fonts and does not load scripts, fonts, or other assets fro
 
 You can test a demo version of it here: https://lopaben.mooo.com/lernsterne/
 
-Note: url may not always be accessible and subject to change.
-
+Note: Test url may not always be accessible and subject to change.
 
 Example screenshots:
 
 ![Main Page](/screenshots/lernsterne-1.png?raw=true "LernSterne Main Page")
 
 ![Klasse 1](/screenshots/lernsterne-2.png?raw=true "Klasse 1")
-
-![Klasse 2](/screenshots/lernsterne-3.png?raw=true "Klasse 2")
 
 
