@@ -1,5 +1,7 @@
 # Lernsterne – Lernplatz
 
+[English](README.md) | [Deutsch](README.de.md)
+
 A small, self-contained, tablet-friendly German practice page for children in the first through fourth grades. It includes original mini-quizzes for German, mathematics and Heimat- und Sachunterricht (HSU), plus links to Bavarian curriculum and teaching resources.
 
 ## Open it
@@ -12,7 +14,7 @@ Open `index.html` in a current web browser. No build step, account, server, or p
 - Adult learning materials and curriculum links appear on the grade-selection page, not inside the class practice pages.
 - 23 original activities per grade across German, mathematics and HSU, backed by 276 questions per grade (12 per activity). Each activity draws four questions from its skill-specific pool; a browser-session seed keeps the selection stable until the learner asks for a new one.
 - Large touch targets, responsive layout, subject filters, and accessible quiz feedback.
-- A calm dark theme is the default; the bottom-right toggle switches to the original light theme. The selected appearance is remembered in the browser.
+- A calm dark theme is the default; the top-right toggle switches to the original light theme. The selected appearance is remembered in the browser.
 - Progress saved in the current browser using local storage. No names or other personal information are requested.
 - Links for adults to LehrplanPLUS Bayern, ISB Grundschule, ANTON, and ZUM Grundschule.
 - No copied ANTON content, third-party lesson files, analytics, or advertising.
