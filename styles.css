@@ -80,6 +80,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #85bda4; outline-offs
 .grade-card-two { background: linear-gradient(125deg, #fffefa, #eef3ff); }
 .grade-number { display: grid; width: 74px; height: 74px; flex: 0 0 74px; place-items: center; border: 1px solid rgb(57 132 108 / 14%); border-radius: 24px; background: #e8f4ec; color: var(--green-dark); font-family: Nunito, "Segoe UI", sans-serif; font-size: 43px; font-weight: 900; box-shadow: 5px 5px 0 rgb(57 132 108 / 10%); }
 .grade-card-two .grade-number { border-color: rgb(103 127 183 / 14%); background: #eaf0ff; color: #526eaa; box-shadow: 5px 5px 0 rgb(82 110 170 / 10%); }
+.grade-card-three { background: linear-gradient(125deg, #fffefa, #f5efff); }
+.grade-card-three .grade-number { border-color: rgb(133 99 170 / 14%); background: #f0e8fb; color: #77599c; box-shadow: 5px 5px 0 rgb(119 89 156 / 10%); }
+.grade-card-four { background: linear-gradient(125deg, #fffefa, #fff3e7); }
+.grade-card-four .grade-number { border-color: rgb(190 125 64 / 14%); background: #fff0dc; color: #a56d34; box-shadow: 5px 5px 0 rgb(165 109 52 / 10%); }
 .grade-card-copy { position: relative; z-index: 1; display: flex; max-width: 290px; flex-direction: column; align-items: flex-start; }
 .grade-card-eyebrow { margin-bottom: 5px; color: #758b77; font-size: 9px; font-weight: 800; letter-spacing: 1.3px; }
 .grade-card-copy strong { margin-bottom: 5px; font-family: Nunito, "Segoe UI", sans-serif; font-size: 25px; font-weight: 900; }
@@ -88,6 +92,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #85bda4; outline-offs
 .grade-card-cta span { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: var(--mint); font-size: 15px; transition: transform .18s ease; }
 .grade-card-two .grade-card-cta { color: #526eaa; }
 .grade-card-two .grade-card-cta span { background: #e4ebff; }
+.grade-card-three .grade-card-cta { color: #77599c; }
+.grade-card-three .grade-card-cta span { background: #eee5fa; }
+.grade-card-four .grade-card-cta { color: #a56d34; }
+.grade-card-four .grade-card-cta span { background: #ffecd5; }
 .grade-card:hover .grade-card-cta span { transform: translateX(3px); }
 .grade-card-decoration { position: absolute; right: 18px; bottom: 13px; font-size: 32px; opacity: .7; transform: rotate(-9deg); }
 .grade-selector-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 19px 0 0; color: var(--muted); font-size: 12px; }
@@ -333,4 +341,164 @@ h2 { margin-bottom: 0; font-size: 25px; font-weight: 900; letter-spacing: -.65px
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #dce8dd;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { transform: translateY(-2px); }
+.theme-toggle span:first-child { font-size: 17px; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  color: var(--ink);
+  background: #1b221f;
+  --ink: #c7d0ca;
+  --muted: #a6b1a9;
+  --green: #79ad92;
+  --green-dark: #a2cbb2;
+  --mint: #34463d;
+  --line: #3b4841;
+  --paper: #252f2a;
+  --shadow: 0 12px 35px rgb(0 0 0 / 16%);
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 92% 6%, rgb(127 144 105 / 8%), transparent 26rem),
+    #1b221f;
+}
+
+html[data-theme="dark"] .topbar { border-bottom-color: #303b35; }
+html[data-theme="dark"] .grade-switch-button,
+html[data-theme="dark"] .shuffle-button,
+html[data-theme="dark"] .subject-tab,
+html[data-theme="dark"] .theme-toggle { border-color: #46544b; background: #29332e; }
+html[data-theme="dark"] .grade-switch-button:hover,
+html[data-theme="dark"] .shuffle-button:hover { border-color: #607969; background: #303d35; }
+html[data-theme="dark"] .grade-selector-hero,
+html[data-theme="dark"] .welcome {
+  border-color: #3b4940;
+  background: linear-gradient(112deg, #26352d 0%, #2b342d 59%, #39342a 100%);
+}
+html[data-theme="dark"] .grade-selector-copy p:last-child,
+html[data-theme="dark"] .welcome-subtitle { color: #b2beb5; }
+html[data-theme="dark"] .grade-selector-art,
+html[data-theme="dark"] .welcome-art::before { background: rgb(213 224 211 / 7%); }
+html[data-theme="dark"] .grade-card {
+  border-color: #3b4841;
+  background: linear-gradient(125deg, #252f2a, #29342e);
+}
+html[data-theme="dark"] .grade-card-two { background: linear-gradient(125deg, #252f2a, #29313a); }
+html[data-theme="dark"] .grade-card-three { background: linear-gradient(125deg, #252f2a, #302e38); }
+html[data-theme="dark"] .grade-card-four { background: linear-gradient(125deg, #252f2a, #373128); }
+html[data-theme="dark"] .grade-card:hover { border-color: #5b7062; }
+html[data-theme="dark"] .grade-number,
+html[data-theme="dark"] .grade-card-two .grade-number,
+html[data-theme="dark"] .grade-card-three .grade-number,
+html[data-theme="dark"] .grade-card-four .grade-number {
+  border-color: #46574b;
+  background: #34453b;
+  color: #c0d8c5;
+  box-shadow: 5px 5px 0 rgb(0 0 0 / 12%);
+}
+html[data-theme="dark"] .grade-card-two .grade-number { background: #343e4a; color: #bdcce2; }
+html[data-theme="dark"] .grade-card-three .grade-number { background: #40394a; color: #d0c1e1; }
+html[data-theme="dark"] .grade-card-four .grade-number { background: #493d31; color: #e4c8a5; }
+html[data-theme="dark"] .grade-card-eyebrow,
+html[data-theme="dark"] .eyebrow { color: #9fb6a4; }
+html[data-theme="dark"] .grade-card-two .grade-card-cta { color: #b2c2df; }
+html[data-theme="dark"] .grade-card-three .grade-card-cta { color: #c8b6dd; }
+html[data-theme="dark"] .grade-card-four .grade-card-cta { color: #dfbf98; }
+html[data-theme="dark"] .grade-card-cta span,
+html[data-theme="dark"] .grade-card-two .grade-card-cta span,
+html[data-theme="dark"] .grade-card-three .grade-card-cta span,
+html[data-theme="dark"] .grade-card-four .grade-card-cta span { background: #39483f; }
+html[data-theme="dark"] .welcome-note {
+  border-color: #46584a;
+  background: rgb(219 232 218 / 7%);
+  color: #b8c8ba;
+}
+html[data-theme="dark"] .art-sun { background: #514532; }
+html[data-theme="dark"] .art-book { border-color: #5b5140; background: #34352e; box-shadow: 7px 6px 0 #554936; }
+html[data-theme="dark"] .art-pencil { border-color: #514c40; background: #353832; }
+html[data-theme="dark"] .progress-panel,
+html[data-theme="dark"] .activity-card,
+html[data-theme="dark"] .resource-card { border-color: var(--line); background: var(--paper); }
+html[data-theme="dark"] .progress-icon { background: #443d2e; }
+html[data-theme="dark"] .star-word,
+html[data-theme="dark"] .goal-label,
+html[data-theme="dark"] .card-meta { color: #a3ada2; }
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .quiz-progress-track { background: #39423c; }
+html[data-theme="dark"] .shuffle-button { color: var(--green-dark); }
+html[data-theme="dark"] .subject-tab { color: #b3bdb5; }
+html[data-theme="dark"] .subject-tab.is-active { border-color: #6b9d80; background: #527a63; color: #f0f4ef; }
+html[data-theme="dark"] .card-illustration.deutsch { background: #3a3447; }
+html[data-theme="dark"] .card-illustration.mathe { background: #303d4b; }
+html[data-theme="dark"] .card-illustration.hsu { background: #304237; }
+html[data-theme="dark"] .subject-label { background: #343e37; color: #b8c1b9; }
+html[data-theme="dark"] .card-level { background: #344239; color: #b4c8b5; }
+html[data-theme="dark"] .card-cta .arrow { background: #34463d; }
+html[data-theme="dark"] .done-badge { color: #91c3a2; }
+html[data-theme="dark"] .grownups {
+  border-color: #3b4841;
+  background: #252f2a;
+}
+html[data-theme="dark"] .grownups-icon,
+html[data-theme="dark"] .resource-card { border-color: #3d4942; background: #2a342f; }
+html[data-theme="dark"] .resource-blue { background: #303d49; }
+html[data-theme="dark"] .resource-yellow { background: #443b2c; }
+html[data-theme="dark"] .resource-purple { background: #3d3548; }
+html[data-theme="dark"] .resource-green { background: #304136; }
+html[data-theme="dark"] .resource-note { color: #a4ada2; }
+html[data-theme="dark"] .footer { color: #a0aaa1; }
+html[data-theme="dark"] .quiz-dialog { border-color: #3e4a43; }
+html[data-theme="dark"] .quiz-dialog::backdrop { background: rgb(8 13 10 / 68%); }
+html[data-theme="dark"] .close-button { background: #354039; color: #bdc7bf; }
+html[data-theme="dark"] .close-button:hover { background: #414e46; }
+html[data-theme="dark"] .question-count { color: #a5afa6; }
+html[data-theme="dark"] .quiz-visual { background: #303c34; }
+html[data-theme="dark"] .answer-button {
+  border-color: #45534a;
+  background: #2b3530;
+  color: #dfe7e0;
+}
+html[data-theme="dark"] .answer-button:hover:not(:disabled) { border-color: #718e78; background: #334139; }
+html[data-theme="dark"] .answer-button.is-correct { border-color: #6b9e7c; background: #34483a; color: #b8d7be; }
+html[data-theme="dark"] .answer-button.is-wrong { border-color: #a66e68; background: #493633; color: #e0b4ac; }
+html[data-theme="dark"] .answer-feedback { color: #b1bdb4; }
+html[data-theme="dark"] .quiz-next { color: #e3ebe4; }
+html[data-theme="dark"] .quiz-next:disabled { background: #465149; color: #c3cbc4; }
+html[data-theme="dark"] .theme-toggle { color: #c8d7cc; }
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible { outline-color: #9bc6a6; }
+
+@media (max-width: 760px) {
+  .topbar-actions { gap: 10px; }
+}
+
+@media (max-width: 520px) {
+  .topbar-note { display: none; }
+  .theme-toggle {
+    width: 36px;
+    min-width: 36px;
+    min-height: 34px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  .theme-toggle span:last-child { display: none; }
 }

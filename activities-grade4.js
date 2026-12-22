@@ -1,0 +1,567 @@
+"use strict";
+
+const klasse4Activities = [
+  {
+    id: "g4-leseverstehen",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Start Klasse 4",
+    title: "Lese-Detektive: genau verstehen",
+    description: "Verbinde Textinformationen und begründe deine Schlüsse.",
+    icon: "🔎",
+    questions: [
+      { prompt: "Im Text steht: „Als Jona am Bahnhof ankam, fuhr der Zug gerade ab. Er prüfte den Fahrplan und wartete auf die nächste Verbindung.“ Was tat Jona danach?", visual: "🚉 📖", answers: ["Er wartete auf den nächsten Zug", "Er fuhr mit dem bereits abgefahrenen Zug", "Er ging in die Schule"], correct: 0, hint: "Jona sah im Fahrplan nach und wartete auf die nächste Verbindung." },
+      { prompt: "Mira stellte den Blumentopf ans Fenster. Eine Woche später beugte sich die Pflanze zum Licht. Was erklärt das am besten?", visual: "🪴 ☀️", answers: ["Die Pflanze wächst in Richtung Licht", "Die Pflanze sucht Schatten im Schrank", "Der Topf zieht die Pflanze herum"], correct: 0, hint: "Pflanzen richten ihr Wachstum oft zum Licht aus." },
+      { prompt: "„Der Weg war schmal, aber die Gruppe kam trotzdem hintereinander hindurch.“ Was bedeutet „schmal“ hier?", visual: "🥾 🌲", answers: ["Nicht breit", "Sehr laut", "Besonders lang"], correct: 0, hint: "Die Gruppe musste hintereinander gehen, weil der Weg nicht breit war." },
+      { prompt: "Lina las die Nachricht, markierte Ort und Uhrzeit und schrieb beides in ihren Kalender. Wozu markierte sie diese Angaben?", visual: "📩 📅", answers: ["Damit sie Treffpunkt und Zeit nicht vergisst", "Damit sie die Nachricht länger macht", "Damit sie den Absender austauscht"], correct: 0, hint: "Ort und Uhrzeit sind wichtige Angaben für einen Termin." },
+      { prompt: "Im Bericht heißt es: „Der Wind nahm zu. Kurz darauf hob der Drachen ab.“ Was half dem Drachen beim Steigen?", visual: "🪁 💨", answers: ["Der stärkere Wind", "Der Regenbogen", "Die Farbe der Schnur"], correct: 0, hint: "Der Text stellt den stärkeren Wind direkt vor dem Abheben fest." },
+      { prompt: "Tarek packte zuerst Proviant ein, dann zog er seine Wanderschuhe an. Was machte er zuletzt?", visual: "🎒 🥾", answers: ["Er zog die Wanderschuhe an", "Er packte zuerst Proviant ein", "Er kam vom Ausflug zurück"], correct: 0, hint: "Die Schuhe zog er nach dem Einpacken an." },
+      { prompt: "Eine Figur gibt ihren letzten Apfel mit einem hungrigen Kind ab. Welche Eigenschaft zeigt sie?", visual: "🍎 🤝", answers: ["Hilfsbereitschaft", "Ungeduld", "Eitelkeit"], correct: 0, hint: "Sie teilt, obwohl sie selbst nur noch einen Apfel hat." },
+      { prompt: "Im Sachtext steht: „Viele Fledermäuse orientieren sich mit Echo-Ortung.“ Was kannst du daraus schließen?", visual: "🦇 🔊", answers: ["Sie nutzen zurückkehrende Schallwellen zur Orientierung", "Sie sehen nur bei Tageslicht", "Sie bauen ihre Höhlen aus Schall"], correct: 0, hint: "Echo-Ortung nutzt Schall und dessen Echo." },
+      { prompt: "Eine Geschichte beginnt mit „Am Morgen war das Schloss noch leer. Als die Tür knarrte, hielt der Wächter den Atem an.“ Was erzeugt Spannung?", visual: "🏰 🚪", answers: ["Das unerwartete Geräusch und die Reaktion des Wächters", "Die genaue Farbe des Papiers", "Eine Liste mit Seitenzahlen"], correct: 0, hint: "Ein unerwartetes Geräusch lässt offen, was als Nächstes geschieht." },
+      { prompt: "Warum ist es hilfreich, bei einer kniffligen Textstelle den Satz davor und danach mitzulesen?", visual: "📖 🔍", answers: ["Der Zusammenhang kann die Bedeutung erklären", "Dann ändert sich automatisch die Schriftgröße", "So wird der Text zu einem Gedicht"], correct: 0, hint: "Benachbarte Sätze geben oft Hinweise auf Wörter oder Zusammenhänge." },
+      { prompt: "Ein Kind schreibt: „Obwohl es regnete, gingen wir zum Spielplatz.“ Was sagt „obwohl“ über die beiden Satzteile?", visual: "🌧️ 🛝", answers: ["Sie stehen in einem Gegensatz", "Sie bedeuten genau dasselbe", "Der zweite Satzteil ist eine Frage"], correct: 0, hint: "Regen spricht gegen den Ausflug, trotzdem fand er statt." },
+      { prompt: "Welche Aussage lässt sich aus einem Text über eine einzelne Beobachtung am sichersten ableiten?", visual: "🧠 📄", answers: ["Nur das, was die Textangaben stützen", "Alles, was man sich vorstellen kann", "Eine Behauptung ohne Textbeleg"], correct: 0, hint: "Schlüsse sollen zu den vorhandenen Informationen passen." }
+    ]
+  },
+  {
+    id: "g4-sachtexte-recherche",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Klasse 4",
+    title: "Sachtexte und Recherche",
+    description: "Vergleiche Quellen und fasse wichtige Informationen zusammen.",
+    icon: "📑",
+    questions: [
+      { prompt: "Du recherchierst für ein Referat über Biber. Welche Quelle ist besonders geeignet?", visual: "🦫 📚", answers: ["Ein verlässliches Sachbuch oder eine geprüfte Kinderseite", "Ein Werbeplakat ohne Quellenangabe", "Eine erfundene Geschichte als einziger Beleg"], correct: 0, hint: "Sachinformationen sollten aus geeigneten und verlässlichen Quellen stammen." },
+      { prompt: "Zwei Texte nennen unterschiedliche Zahlen zur Länge eines Flusses. Was solltest du tun?", visual: "📄 ↔️ 📄", answers: ["Quellen und Angaben vergleichen und die Abweichung prüfen", "Eine Zahl würfeln", "Beide Texte ungelesen löschen"], correct: 0, hint: "Vergleiche, woher die Zahlen stammen und worauf sie sich beziehen." },
+      { prompt: "Eine Tabelle zeigt: April 12 mm Regen, Mai 28 mm. In welchem Monat regnete es mehr?", visual: "☔ April 12 · Mai 28", answers: ["Im Mai", "Im April", "Gleich viel"], correct: 0, hint: "28 Millimeter sind mehr als 12 Millimeter." },
+      { prompt: "Was gehört in eine Zusammenfassung?", visual: "✏️ 📄", answers: ["Die wichtigsten Gedanken in eigenen Worten", "Jedes einzelne Beispiel wortwörtlich", "Eigene neue Ereignisse, die nicht vorkommen"], correct: 0, hint: "Eine Zusammenfassung enthält Kerngedanken, nicht jede Einzelheit." },
+      { prompt: "Du willst im Wörterbuch ein Wort finden. Welche Ordnung hilft dir?", visual: "ABC 📖", answers: ["Alphabetische Reihenfolge", "Größe der Buchstaben", "Farbe der Seiten"], correct: 0, hint: "Wörterbücher ordnen Stichwörter alphabetisch." },
+      { prompt: "Welche Frage prüft, ob eine Internetquelle vertrauenswürdig ist?", visual: "🌐 🔍", answers: ["Wer hat die Information veröffentlicht und wann?", "Wie viele bunte Bilder gibt es?", "Ist die Überschrift besonders groß?"], correct: 0, hint: "Herkunft und Aktualität helfen bei der Einschätzung einer Quelle." },
+      { prompt: "Ein Schaubild zeigt den Weg des Mülls vom Haushalt zur Sortieranlage. Welche Textart ergänzt es am besten?", visual: "♻️ 📊", answers: ["Ein erklärender Sachtext", "Ein Einkaufszettel für Spielzeug", "Ein Reim ohne Bezug"], correct: 0, hint: "Ein Sachtext kann die Stationen des Ablaufs erklären." },
+      { prompt: "Du notierst beim Lesen drei Kernaussagen. Was ist ein sinnvoller nächster Schritt?", visual: "1 · 2 · 3", answers: ["Die Aussagen zu einer kurzen Zusammenfassung verbinden", "Die Notizen ohne Lesen verstecken", "Neue Fakten erfinden"], correct: 0, hint: "Verbinde die wichtigen Punkte in einer verständlichen Reihenfolge." },
+      { prompt: "Welche Überschrift passt zu einem Text über Ursachen und Folgen von Hochwasser?", visual: "🌊 🏘️", answers: ["Wenn Flüsse über die Ufer treten", "Das ABC der Musikinstrumente", "Ein Tag ohne Wolken"], correct: 0, hint: "Die Überschrift soll das Thema Hochwasser treffen." },
+      { prompt: "Was zeigt in einem Diagramm normalerweise die Legende?", visual: "📊 🗝️", answers: ["Was Farben oder Zeichen bedeuten", "Wer das Papier hergestellt hat", "Wie schwer das Buch ist"], correct: 0, hint: "Die Legende erklärt die verwendeten Symbole und Farben." },
+      { prompt: "Du findest eine wichtige Aussage im Text. Was macht deinen Vortrag dazu nachvollziehbar?", visual: "🎤 📃", answers: ["Die Aussage mit eigenen Worten erklären und die Quelle nennen", "Nur die Seitenfarbe beschreiben", "Behaupten, die Information sei von dir erfunden"], correct: 0, hint: "Erkläre die Information und mache deutlich, woher sie stammt." },
+      { prompt: "Warum solltest du beim Abschreiben aus einer Quelle nicht so tun, als wären es deine eigenen Worte?", visual: "📚", answers: ["Damit klar bleibt, welche Gedanken aus der Quelle stammen", "Damit die Quelle nicht gefunden werden kann", "Damit der Text länger aussieht"], correct: 0, hint: "Quellenangaben machen die Herkunft von Informationen transparent." }
+    ]
+  },
+  {
+    id: "g4-grammatik",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Start Klasse 4",
+    title: "Wortarten und Satzglieder",
+    description: "Untersuche Wortarten, Fälle und Satzbau.",
+    icon: "🔤",
+    questions: [
+      { prompt: "Welches Wort ist im Satz „Die flinke Katze jagt eine Maus“ ein Wiewort?", visual: "🐈", answers: ["flinke", "Katze", "jagt"], correct: 0, hint: "Flinke beschreibt die Katze genauer." },
+      { prompt: "Welches Wort ist im Satz „Wir besuchen morgen das Museum“ ein Tunwort?", visual: "🏛️", answers: ["besuchen", "morgen", "Museum"], correct: 0, hint: "Besuchen sagt, was wir tun." },
+      { prompt: "Welches Fürwort kann „Paul und ich“ ersetzen?", visual: "👦 👧", answers: ["wir", "sie", "es"], correct: 0, hint: "Paul und ich sprechen von uns gemeinsam: wir." },
+      { prompt: "Welcher Fall passt? „Der Hund folgt ___ Frau.“", visual: "🐕 👩", answers: ["der", "die", "den"], correct: 0, hint: "Man sagt: Der Hund folgt der Frau." },
+      { prompt: "Welcher Fall passt? „Ich sehe ___ Vogel.“", visual: "🐦", answers: ["den", "dem", "der"], correct: 0, hint: "Man sagt: Ich sehe den Vogel." },
+      { prompt: "Welches Satzglied ist „Am Nachmittag“ im Satz „Am Nachmittag spielen die Kinder draußen“?", visual: "🕒", answers: ["Eine Zeitangabe", "Das Tunwort", "Ein Namenwort im Plural"], correct: 0, hint: "Am Nachmittag sagt, wann die Kinder spielen." },
+      { prompt: "Welches Wort ist das Subjekt? „Der kleine Fuchs schleicht durch das Gras.“", visual: "🦊", answers: ["Der kleine Fuchs", "schleicht", "durch das Gras"], correct: 0, hint: "Das Subjekt sagt, wer etwas tut: der kleine Fuchs." },
+      { prompt: "Welches Wort ist das Prädikat? „Die Kinder bauen eine Höhle.“", visual: "🧒 🏕️", answers: ["bauen", "Kinder", "Höhle"], correct: 0, hint: "Das Prädikat ist das Tunwort oder die Tunwortgruppe." },
+      { prompt: "Welcher Artikel passt? „Wir helfen ___ Nachbarn.“", visual: "🏘️", answers: ["dem", "den", "der"], correct: 0, hint: "Man sagt: Wir helfen dem Nachbarn." },
+      { prompt: "Welche Zeitform hat „Morgen werden wir den Wald erkunden“?", visual: "🌲", answers: ["Zukunft", "Vergangenheit", "Gegenwart"], correct: 0, hint: "Werden erkunden beschreibt hier etwas, das morgen geschieht." },
+      { prompt: "Welche Verbform passt? „Wenn es morgen regnet, ___ wir drinnen.“", visual: "🌧️", answers: ["spielen", "spielte", "spielst"], correct: 0, hint: "Zu wir passt die Verbform spielen." },
+      { prompt: "Welches Wort ist eine Präposition? „Der Ball rollt unter den Tisch.“", visual: "⚽", answers: ["unter", "Ball", "rollt"], correct: 0, hint: "Unter beschreibt die Lage des Balls." }
+    ]
+  },
+  {
+    id: "g4-rechtschreibung",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Klasse 4",
+    title: "Rechtschreibstrategien",
+    description: "Nutze Wortstämme, Verlängern und Nachschlagen.",
+    icon: "✍️",
+    questions: [
+      { prompt: "Welche Schreibung ist richtig?", visual: "🐕", answers: ["Hund", "Hunt", "Huntd"], correct: 0, hint: "Verlängere zu Hunde: So hörst du das d am Wortende." },
+      { prompt: "Wie schreibt man die Mehrzahl von „Wald“?", visual: "🌳 🌳", answers: ["Wälder", "Welder", "Walds"], correct: 0, hint: "Die Mehrzahl lautet Wälder." },
+      { prompt: "Welches Wort hat einen langen i-Laut?", visual: "🌼", answers: ["Wiese", "Wind", "Kiste"], correct: 0, hint: "Wiese schreibt man mit ie." },
+      { prompt: "Wie schreibt man das Körperteil am Ende eines Beins?", visual: "🦶", answers: ["Fuß", "Fus", "Fuss"], correct: 0, hint: "Fuß hat einen langen u-Laut und wird mit ß geschrieben." },
+      { prompt: "Welches Wort hat nach einem kurzen Vokal einen Doppelkonsonanten?", visual: "🛏️", answers: ["Bett", "Besen", "Bote"], correct: 0, hint: "In Bett folgt auf das kurze e ein doppeltes t." },
+      { prompt: "Wie findest du heraus, ob ein unbekanntes Wort mit ie geschrieben wird?", visual: "📖", answers: ["Im Wörterbuch nachschlagen", "Die Schreibweise auswürfeln", "Alle Vokale weglassen"], correct: 0, hint: "Ein Wörterbuch zeigt die richtige Schreibweise." },
+      { prompt: "Welche Schreibung passt? „Die Kinder ___ im Hof.“", visual: "🏃", answers: ["rennen", "renen", "rennnen"], correct: 0, hint: "Rennen schreibt man mit doppeltem n." },
+      { prompt: "Welches Wort gehört zur Wortfamilie von „springen“?", visual: "🤸", answers: ["Sprung", "Sprache", "Spritze"], correct: 0, hint: "Sprung und springen haben denselben Wortstamm." },
+      { prompt: "Welches Lebensmittel wird oft aus Milch gemacht?", visual: "🧀", answers: ["Käse", "Käße", "Keese"], correct: 0, hint: "Käse schreibt man mit einfachem s." },
+      { prompt: "Wie kannst du das d am Ende von „Rad“ überprüfen?", visual: "🚲", answers: ["Das Wort verlängern: Räder", "Das Wort flüstern", "Den letzten Buchstaben entfernen"], correct: 0, hint: "Beim Verlängern zu Räder wird das d hörbar." },
+      { prompt: "Wie schreibt man die Mehrzahl von „Haus“?", visual: "🏠", answers: ["Häuser", "Heuser", "Häusern"], correct: 0, hint: "Die Mehrzahl von Haus heißt Häuser." },
+      { prompt: "Welches Wort gehört zur Wortfamilie von „schreiben“?", visual: "✉️", answers: ["Schreiber", "Schreiner", "Schrecke"], correct: 0, hint: "Schreiber und schreiben haben denselben Wortstamm." }
+    ]
+  },
+  {
+    id: "g4-satzzeichen",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Klasse 4",
+    title: "Satzbau und wörtliche Rede",
+    description: "Verbinde Sätze sinnvoll und setze Satzzeichen sicher.",
+    icon: "💬",
+    questions: [
+      { prompt: "Welches Satzzeichen steht am Ende einer direkten Frage?", visual: "Wann beginnt das Konzert __", answers: ["?", ".", "!"], correct: 0, hint: "Eine direkte Frage endet mit einem Fragezeichen." },
+      { prompt: "Welcher Satz ist richtig geschrieben?", visual: "🐈", answers: ["Die Katze schläft, weil sie müde ist.", "Die Katze schläft weil, sie müde ist.", "die Katze schläft, weil sie müde ist."], correct: 0, hint: "Der Nebensatz mit weil wird durch ein Komma abgetrennt." },
+      { prompt: "Wie lautet die wörtliche Rede mit passendem Satzzeichen? Ben sagt ___Ich bin bereit.__", visual: "🗨️", answers: ["Ben sagt: „Ich bin bereit.“", "Ben sagt? (Ich bin bereit.)", "Ben sagt, Ich bin bereit!"], correct: 0, hint: "Vor der wörtlichen Rede steht hier ein Doppelpunkt; die Rede steht in Anführungszeichen." },
+      { prompt: "Welcher Satz verbindet die beiden Gedanken passend? „Es regnete. Wir gingen trotzdem los.“", visual: "🌧️ 🚶", answers: ["Obwohl es regnete, gingen wir los.", "Weil es regnete, blieb der Regen nass.", "Es regnete, oder der Himmel."], correct: 0, hint: "Obwohl verbindet den Gegensatz zwischen Regen und Losgehen." },
+      { prompt: "Welches Satzzeichen passt? „Ruf mich bitte später an__“", visual: "📞", answers: [".", "?", ","], correct: 0, hint: "Eine Bitte kann mit einem Punkt enden." },
+      { prompt: "Welche Wortfolge ist ein vollständiger Satz?", visual: "🦉", answers: ["Die Eule sitzt auf dem Ast.", "Auf dem Ast die Eule.", "Sitzt auf dem."], correct: 0, hint: "Der vollständige Satz enthält ein Subjekt und ein Prädikat." },
+      { prompt: "Welches Satzzeichen trennt in einer Aufzählung einzelne Dinge? „Im Korb liegen Äpfel__ Birnen und Nüsse.“", visual: "🍎 🍐 🌰", answers: [",", "?", "!"], correct: 0, hint: "In einer Aufzählung trennt ein Komma die Elemente." },
+      { prompt: "Wo steht das Komma? „Wenn der Wecker klingelt gehen wir los.“", visual: "⏰", answers: ["Nach „klingelt“", "Nach „der“", "Kein Komma nötig"], correct: 0, hint: "Der Nebensatz mit wenn wird vom Hauptsatz durch ein Komma getrennt." },
+      { prompt: "Welche Form steht in der Vergangenheit? „Heute fährt der Zug pünktlich.“", visual: "🚆", answers: ["Gestern fuhr der Zug pünktlich.", "Morgen fährt der Zug pünktlich.", "Jetzt fährt der Zug pünktlich."], correct: 0, hint: "Fuhr beschreibt eine Fahrt in der Vergangenheit." },
+      { prompt: "Welcher Satz ist eine Aufforderung?", visual: "📚", answers: ["Schlagt bitte die Seite zwölf auf!", "Habt ihr Seite zwölf?", "Wir schlagen Seite zwölf auf."], correct: 0, hint: "Eine Aufforderung sagt jemandem, was er tun soll." },
+      { prompt: "Wie endet die wörtliche Rede? „Lina fragt: „Kommst du mit__“", visual: "🚶", answers: ["?“", "!“", ".“"], correct: 0, hint: "Die gesprochene Frage braucht ein Fragezeichen innerhalb der Anführungszeichen." },
+      { prompt: "Welche Verbindung drückt einen Grund aus? „Wir blieben drinnen, ___ es draußen stürmte.“", visual: "🌬️ 🏠", answers: ["weil", "obwohl", "oder"], correct: 0, hint: "Weil leitet eine Begründung ein." }
+    ]
+  },
+  {
+    id: "g4-texte-verfassen",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Klasse 4",
+    title: "Berichten, erzählen und überarbeiten",
+    description: "Plane Texte für unterschiedliche Zwecke und Lesende.",
+    icon: "📝",
+    questions: [
+      { prompt: "Was gehört in einen sachlichen Bericht über ein Schulfest?", visual: "🎪 🏫", answers: ["Wichtige Ereignisse in verständlicher Reihenfolge", "Nur erfundene Zauberkräfte", "Eine Liste ohne Zusammenhang"], correct: 0, hint: "Ein Bericht informiert sachlich und geordnet über ein Ereignis." },
+      { prompt: "Welche Angabe beantwortet in einem Bericht die Frage „Wann?“", visual: "📅", answers: ["Am Dienstagvormittag", "Auf dem Sportplatz", "Die Klasse 4a"], correct: 0, hint: "Am Dienstagvormittag nennt den Zeitpunkt." },
+      { prompt: "Du schreibst eine spannende Geschichte. Was hilft beim Planen?", visual: "🗺️ 📖", answers: ["Figuren, Ort, Problem und mögliche Lösung überlegen", "Nur das letzte Wort festlegen", "Alle Ereignisse durcheinander notieren"], correct: 0, hint: "Ein einfacher Handlungsplan hält Figuren und Ereignisse zusammen." },
+      { prompt: "Welche Formulierung ist für eine höfliche E-Mail an eine Lehrkraft passend?", visual: "✉️", answers: ["Guten Tag, ich möchte Sie etwas fragen.", "Hey, antworte sofort!", "Du musst mir jetzt helfen!!!"], correct: 0, hint: "Eine höfliche Anrede und klare Frage passen zu einer Nachricht an eine Lehrkraft." },
+      { prompt: "Was solltest du beim Überarbeiten eines Textes prüfen?", visual: "🔎 ✏️", answers: ["Ob Inhalt, Reihenfolge, Rechtschreibung und Satzzeichen stimmen", "Nur ob der Stift bunt ist", "Ob alle Sätze gleich anfangen"], correct: 0, hint: "Überarbeite Inhalt und Sprache, damit der Text verständlich und richtig ist." },
+      { prompt: "Welche Überschrift passt zu einem Bericht über eine erfolgreiche Spendenaktion der Klasse?", visual: "🎁 🤝", answers: ["Klasse sammelt für das Tierheim", "Der Mond ist aus Käse", "Ein Rezept für Pfannkuchen"], correct: 0, hint: "Die Überschrift nennt das wichtigste Ereignis des Berichts." },
+      { prompt: "Du schreibst eine Anleitung zum sicheren Aufbau eines Spiels. Was ist besonders wichtig?", visual: "🧩", answers: ["Klare Schritte in sinnvoller Reihenfolge", "Schritte auslassen und raten lassen", "Nur das Ende beschreiben"], correct: 0, hint: "Eine Anleitung muss den Ablauf nachvollziehbar erklären." },
+      { prompt: "Welche Aussage ist eine begründete Meinung?", visual: "💭", answers: ["Ich finde den Pausenhof gut, weil es dort viele Spielmöglichkeiten gibt.", "Der Pausenhof ist neben dem Schulhaus.", "Die Schule hat vier Stockwerke."], correct: 0, hint: "Eine begründete Meinung enthält eine persönliche Einschätzung und einen Grund." },
+      { prompt: "Welche Verbindung ordnet Ereignisse zeitlich?", visual: "⏳", answers: ["Zuerst, danach, schließlich", "Blau, rund, leise", "Vielleicht, obwohl, niemals"], correct: 0, hint: "Diese Wörter zeigen die Reihenfolge der Ereignisse." },
+      { prompt: "Du möchtest, dass andere deine Anleitung verstehen. Was solltest du tun?", visual: "👀 📄", answers: ["Sie von jemandem ausprobieren lassen und Rückmeldung nutzen", "Sie niemandem zeigen und nicht prüfen", "Alle notwendigen Angaben entfernen"], correct: 0, hint: "Eine andere Person kann zeigen, ob die Schritte verständlich sind." },
+      { prompt: "Welche Information gehört nicht in einen sachlichen Bericht über ein Rennen?", visual: "🏃 🏁", answers: ["Dass der Sieger heimlich zaubern konnte", "Wann das Rennen begann", "Wer den Lauf gewann"], correct: 0, hint: "Ein sachlicher Bericht erfindet keine Ereignisse." },
+      { prompt: "Warum passt du Wortwahl und Erklärung an deine Lesenden an?", visual: "👧 📖", answers: ["Damit sie den Text gut verstehen können", "Damit niemand den Text lesen kann", "Damit alle Wörter möglichst lang werden"], correct: 0, hint: "Texte sollen für die vorgesehenen Lesenden verständlich sein." }
+    ]
+  },
+  {
+    id: "g4-gedichte-argumentieren",
+    subject: "deutsch",
+    subjectName: "Deutsch",
+    level: "Knobelrunde Klasse 4",
+    title: "Gedichte und begründet sprechen",
+    description: "Erkenne sprachliche Wirkung und vertrete deine Meinung.",
+    icon: "🎭",
+    questions: [
+      { prompt: "Was ist ein guter Grund für die Meinung „Unsere Klasse sollte mehr Bücher lesen“?", visual: "📚", answers: ["Bücher können neue Ideen und Wissen vermitteln", "Bücher haben Seiten", "Es ist Dienstag"], correct: 0, hint: "Ein Grund erklärt, warum du deine Meinung hast." },
+      { prompt: "Was macht ein Gespräch fair?", visual: "🗣️ 👂", answers: ["Zuhören, ausreden lassen und auf Gründe eingehen", "Andere unterbrechen und auslachen", "Nur die eigene Meinung wiederholen"], correct: 0, hint: "Faires Gespräch bedeutet auch, anderen zuzuhören." },
+      { prompt: "Was bedeutet die Redewendung „den Nagel auf den Kopf treffen“?", visual: "🔨", answers: ["Etwas genau richtig ausdrücken", "Einen Nagel verlieren", "Besonders laut sprechen"], correct: 0, hint: "Die Redewendung heißt, genau das Richtige zu sagen." },
+      { prompt: "In einer Fabel hilft eine kleine Maus einem großen Löwen. Welche Lehre passt dazu?", visual: "🐭 🦁", answers: ["Auch kleine Helfer können Großes bewirken", "Nur große Tiere können helfen", "Hilfe ist immer unnötig"], correct: 0, hint: "Die kleine Maus kann dem Löwen trotz ihrer Größe helfen." },
+      { prompt: "Was kann ein wiederkehrender Refrain in einem Gedicht bewirken?", visual: "🎶", answers: ["Er betont einen Gedanken und macht den Text einprägsam", "Er löscht alle anderen Zeilen", "Er verwandelt das Gedicht in eine Tabelle"], correct: 0, hint: "Wiederholungen können Klang und Aussage verstärken." },
+      { prompt: "Was bedeutet „jemandem fällt ein Stein vom Herzen“?", visual: "🪨 ❤️", answers: ["Eine Sorge ist verschwunden", "Jemand wird schwerer", "Ein Stein ist zerbrochen"], correct: 0, hint: "Die Redewendung beschreibt Erleichterung." },
+      { prompt: "Welche Aussage ist eine Tatsache und keine Meinung?", visual: "📊", answers: ["Die Umfrage ergab 18 Stimmen.", "Diese Idee ist die beste.", "Der Ausflug war langweilig."], correct: 0, hint: "Eine gezählte Stimmenzahl lässt sich überprüfen." },
+      { prompt: "Welche Reihenfolge hilft, eine Meinung überzeugend zu erklären?", visual: "💡 ➜ 🧾", answers: ["Meinung nennen, Gründe geben, Beispiel anführen", "Beispiel erfinden, Thema wechseln, aufhören", "Laut sprechen, ohne Gründe zu nennen"], correct: 0, hint: "Gründe und Beispiele stützen deine Meinung." },
+      { prompt: "Was ist ein Vergleich in der Sprache?", visual: "☁️", answers: ["„Die Wolke ist weiß wie Watte.“", "„Die Wolke ist am Himmel.“", "„Wolke, Regen, Wind.“"], correct: 0, hint: "Wie verbindet hier zwei Dinge, um die Vorstellung zu verdeutlichen." },
+      { prompt: "Warum liest man ein Gedicht mit passenden Pausen vor?", visual: "🎤", answers: ["Damit Rhythmus und Bedeutung verständlich werden", "Damit die Wörter ihre Reihenfolge verlieren", "Damit niemand den Text hören kann"], correct: 0, hint: "Pausen helfen, Sinnabschnitte und Rhythmus zu zeigen." },
+      { prompt: "Welche Antwort geht respektvoll auf eine andere Meinung ein?", visual: "🤝", answers: ["Ich sehe das anders, weil …", "Du bist immer falsch.", "Ich höre dir grundsätzlich nicht zu."], correct: 0, hint: "Du kannst widersprechen und trotzdem respektvoll bleiben." },
+      { prompt: "Was ist die Pointe einer kurzen Geschichte oder eines Witzes?", visual: "💡 😄", answers: ["Der überraschende oder besonders treffende Schluss", "Die Seitenzahl", "Der Name der Druckerei"], correct: 0, hint: "Die Pointe ist der Schluss, der eine überraschende Wirkung hat." }
+    ]
+  },
+  {
+    id: "g4-million-stellenwert",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Start Klasse 4",
+    title: "Zahlenraum bis zur Million",
+    description: "Vergleiche, zerlege und runde große Zahlen.",
+    icon: "💯",
+    questions: [
+      { prompt: "Welche Zahl besteht aus 6 Hunderttausendern, 4 Tausendern und 8 Zehnern?", visual: "6 HT · 4 T · 8 Z", answers: ["604 080", "640 080", "604 800"], correct: 0, hint: "600 000 + 4 000 + 80 ergibt 604 080." },
+      { prompt: "Welche Zahl ist größer?", visual: "709 450 oder 790 450", answers: ["790 450", "709 450", "Beide gleich"], correct: 0, hint: "Bei den Zehntausendern hat 790 450 die größere Ziffer." },
+      { prompt: "Was ist 100 000 weniger als 830 000?", visual: "830 000 − 100 000", answers: ["730 000", "820 000", "830 100"], correct: 0, hint: "Ziehe einen Hunderttausender ab." },
+      { prompt: "Welche Zahl ist auf den nächsten Tausender gerundet 468 000?", visual: "ungefähr 468 000", answers: ["467 620", "468 720", "469 600"], correct: 0, hint: "467 620 liegt näher bei 468 000 als bei 467 000." },
+      { prompt: "Welchen Wert hat die Ziffer 5 in 352 761?", visual: "352 761", answers: ["50 000", "5 000", "500"], correct: 0, hint: "Die 5 steht an der Zehntausenderstelle." },
+      { prompt: "Wie schreibt man „sechshundertdreißigtausendfünf“ als Zahl?", visual: "Zahlwort", answers: ["630 005", "603 005", "630 500"], correct: 0, hint: "Sechshundertdreißigtausend sind 630 000, dazu kommen 5 Einer." },
+      { prompt: "Welche Zerlegung passt zu 905 042?", visual: "905 042 = ?", answers: ["900 000 + 5 000 + 40 + 2", "900 000 + 50 000 + 40 + 2", "90 000 + 5 000 + 42"], correct: 0, hint: "Die Zahl hat neun Hunderttausender, fünf Tausender, vier Zehner und zwei Einer." },
+      { prompt: "Welche Zahl ist die kleinste?", visual: "602 090 · 620 009 · 602 900", answers: ["602 090", "620 009", "602 900"], correct: 0, hint: "602 090 ist kleiner als 602 900 und 620 009." },
+      { prompt: "Welche Zahl liegt genau zwischen 400 000 und 600 000?", visual: "400 000 · ? · 600 000", answers: ["500 000", "450 000", "550 000"], correct: 0, hint: "500 000 hat zu beiden Zahlen denselben Abstand." },
+      { prompt: "Was ist 10-mal so viel wie 48 000?", visual: "48 000 × 10", answers: ["480 000", "48 010", "4 800"], correct: 0, hint: "Beim Multiplizieren mit 10 wird jede Stelle um eine Stelle größer." },
+      { prompt: "Welche Zahl kommt direkt vor 1 000 000?", visual: "999 998 · ? · 1 000 000", answers: ["999 999", "999 990", "1 000 001"], correct: 0, hint: "Eine weniger als eine Million ist 999 999." },
+      { prompt: "Welche Zahl ist auf den nächsten Zehntausender gerundet 250 000?", visual: "ungefähr 250 000", answers: ["251 200", "256 000", "244 000"], correct: 0, hint: "251 200 liegt näher bei 250 000 als bei 260 000." }
+    ]
+  },
+  {
+    id: "g4-kopfrechnen",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Kopfrechnen und Rechenwege",
+    description: "Wähle passende Strategien und überprüfe Ergebnisse.",
+    icon: "🧠",
+    questions: [
+      { prompt: "Was ist 36 000 + 4 500?", visual: "36 000 + 4 500 = ?", answers: ["40 500", "40 050", "41 500"], correct: 0, hint: "36 000 + 4 000 = 40 000; dazu 500." },
+      { prompt: "Was ist 80 000 − 27 000?", visual: "80 000 − 27 000 = ?", answers: ["53 000", "63 000", "52 000"], correct: 0, hint: "Ziehe 20 000 und dann 7 000 ab." },
+      { prompt: "Was ist 7 × 80?", visual: "7 · 80", answers: ["560", "56", "700"], correct: 0, hint: "Sieben Achter sind 56, also sind sieben Achtziger 560." },
+      { prompt: "Was ist 360 ÷ 9?", visual: "360 ÷ 9", answers: ["40", "4", "90"], correct: 0, hint: "36 geteilt durch 9 ist 4; mit dem Zehner ergibt das 40." },
+      { prompt: "Welche Rechnung hilft bei 25 × 16?", visual: "25 · 16", answers: ["25 × 4 × 4", "25 + 16", "25 × 10 − 16"], correct: 0, hint: "25 mal 4 ist 100; viermal 100 sind 400." },
+      { prompt: "Was ist 125 × 8?", visual: "125 · 8", answers: ["1 000", "800", "1 250"], correct: 0, hint: "Viermal 125 sind 500, doppelt so viel sind 1 000." },
+      { prompt: "Welche Zahl ist das Dreifache von 240?", visual: "240 · 3", answers: ["720", "620", "740"], correct: 0, hint: "24 mal 3 sind 72, also 240 mal 3 sind 720." },
+      { prompt: "Was ist 4 800 ÷ 6?", visual: "4 800 ÷ 6", answers: ["800", "80", "8 000"], correct: 0, hint: "48 Hunderter geteilt durch 6 sind 8 Hunderter." },
+      { prompt: "Welche Rechnung ist die Umkehraufgabe von 125 + 275 = 400?", visual: "125 + 275 = 400", answers: ["400 − 275 = 125", "400 + 275 = 125", "275 − 125 = 400"], correct: 0, hint: "Ziehe einen Summanden von der Summe ab." },
+      { prompt: "Was ist 5 × 240?", visual: "5 · 240", answers: ["1 200", "1 020", "1 400"], correct: 0, hint: "5 mal 24 sind 120; mit einem weiteren Zehner sind es 1 200." },
+      { prompt: "Welche Rechnung ist ein guter Überschlag für 398 + 602?", visual: "398 + 602", answers: ["400 + 600 = 1 000", "300 + 600 = 900", "400 + 700 = 1 100"], correct: 0, hint: "Runde 398 auf 400 und 602 auf 600." },
+      { prompt: "Was ist 72 000 ÷ 8?", visual: "72 000 ÷ 8", answers: ["9 000", "900", "90 000"], correct: 0, hint: "72 geteilt durch 8 ist 9; mit drei Nullen sind es 9 000." }
+    ]
+  },
+  {
+    id: "g4-schriftlich-rechnen",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Schriftliche Addition und Subtraktion",
+    description: "Rechne stellenweise und prüfe mit der Umkehraufgabe.",
+    icon: "➕",
+    questions: [
+      { prompt: "Was ist 38 475 + 26 839?", visual: "38 475 + 26 839 = ?", answers: ["65 314", "64 314", "65 214"], correct: 0, hint: "Addiere stellenweise und bündle Überträge." },
+      { prompt: "Was ist 70 000 − 28 456?", visual: "70 000 − 28 456 = ?", answers: ["41 544", "42 544", "41 554"], correct: 0, hint: "Bündle bei den Stellen, an denen du Einer, Zehner und Hunderter abziehen musst." },
+      { prompt: "Was ist 205 607 + 89 438?", visual: "205 607 + 89 438 = ?", answers: ["295 045", "294 045", "295 145"], correct: 0, hint: "Achte besonders auf Überträge zwischen den Stellenwerten." },
+      { prompt: "Was ist 400 000 − 175 625?", visual: "400 000 − 175 625 = ?", answers: ["224 375", "225 375", "224 475"], correct: 0, hint: "Rechne stellenweise und bündle von den höheren Stellen." },
+      { prompt: "Was fehlt? 28 750 + ___ = 50 000", visual: "28 750 + ? = 50 000", answers: ["21 250", "22 250", "21 150"], correct: 0, hint: "Berechne 50 000 minus 28 750." },
+      { prompt: "Was fehlt? 63 200 − ___ = 38 450", visual: "63 200 − ? = 38 450", answers: ["24 750", "25 750", "24 850"], correct: 0, hint: "Der fehlende Wert ist die Differenz zwischen 63 200 und 38 450." },
+      { prompt: "Ein Museum hatte 12 485 Besucher. Am Wochenende kamen 3 760 dazu. Wie viele waren es?", visual: "12 485 + 3 760", answers: ["16 245", "15 245", "16 145"], correct: 0, hint: "Addiere die Besucherzahlen." },
+      { prompt: "Eine Gemeinde hat 84 500 Euro für einen Weg eingeplant und 27 850 Euro ausgegeben. Wie viel bleibt?", visual: "84 500 − 27 850", answers: ["56 650 Euro", "57 650 Euro", "56 750 Euro"], correct: 0, hint: "Ziehe die Ausgaben vom eingeplanten Betrag ab." },
+      { prompt: "Welche Rechnung kannst du zur Kontrolle von 53 000 − 18 745 = 34 255 verwenden?", visual: "53 000 − 18 745", answers: ["34 255 + 18 745 = 53 000", "34 255 − 18 745 = 53 000", "53 000 + 18 745 = 34 255"], correct: 0, hint: "Bei der Probe addierst du Differenz und abgezogene Zahl." },
+      { prompt: "Was ist 125 000 + 375 000?", visual: "125 000 + 375 000 = ?", answers: ["500 000", "400 000", "510 000"], correct: 0, hint: "125 Tausender plus 375 Tausender sind 500 Tausender." },
+      { prompt: "Was ist 1 000 000 − 1?", visual: "1 000 000 − 1 = ?", answers: ["999 999", "999 990", "1 000 001"], correct: 0, hint: "Eine weniger als eine Million ist 999 999." },
+      { prompt: "Welche Summe ist größer als 90 000?", visual: "Wähle die Summe", answers: ["48 750 + 42 100", "51 200 + 38 500", "60 000 + 29 000"], correct: 0, hint: "48 750 + 42 100 ergibt 90 850." }
+    ]
+  },
+  {
+    id: "g4-schriftliche-multiplikation",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Schriftlich multiplizieren",
+    description: "Multipliziere mit ein- und zweistelligen Zahlen.",
+    icon: "✖️",
+    questions: [
+      { prompt: "Was ist 248 × 6?", visual: "248 · 6", answers: ["1 488", "1 448", "1 588"], correct: 0, hint: "6 mal 200, 6 mal 40 und 6 mal 8 ergeben zusammen 1 488." },
+      { prompt: "Was ist 327 × 4?", visual: "327 · 4", answers: ["1 308", "1 208", "1 328"], correct: 0, hint: "Viermal 300 sind 1 200, viermal 20 sind 80 und viermal 7 sind 28." },
+      { prompt: "Was ist 36 × 12?", visual: "36 · 12", answers: ["432", "422", "442"], correct: 0, hint: "36 mal 10 sind 360 und 36 mal 2 sind 72." },
+      { prompt: "Was ist 125 × 24?", visual: "125 · 24", answers: ["3 000", "2 500", "3 200"], correct: 0, hint: "125 mal 20 sind 2 500 und mal 4 sind 500." },
+      { prompt: "Was ist 408 × 7?", visual: "408 · 7", answers: ["2 856", "2 806", "2 956"], correct: 0, hint: "400 mal 7 sind 2 800 und 8 mal 7 sind 56." },
+      { prompt: "Was ist 52 × 16?", visual: "52 · 16", answers: ["832", "812", "852"], correct: 0, hint: "52 mal 10 sind 520 und mal 6 sind 312." },
+      { prompt: "Eine Halle hat 28 Reihen mit je 35 Plätzen. Wie viele Plätze sind es?", visual: "28 · 35", answers: ["980", "880", "1 080"], correct: 0, hint: "28 mal 30 sind 840 und 28 mal 5 sind 140." },
+      { prompt: "Was ist 240 × 15?", visual: "240 · 15", answers: ["3 600", "3 500", "3 800"], correct: 0, hint: "240 mal 10 sind 2 400 und mal 5 sind 1 200." },
+      { prompt: "Was ist 76 × 23?", visual: "76 · 23", answers: ["1 748", "1 648", "1 758"], correct: 0, hint: "76 mal 20 sind 1 520 und mal 3 sind 228." },
+      { prompt: "Welche Rechnung passt zu 18 Kartons mit je 24 Heften?", visual: "18 Kartons · 24 Hefte", answers: ["18 × 24", "18 + 24", "24 − 18"], correct: 0, hint: "Gleich große Gruppen rechnest du mit einer Multiplikation." },
+      { prompt: "Was ist 305 × 12?", visual: "305 · 12", answers: ["3 660", "3 560", "3 760"], correct: 0, hint: "305 mal 10 sind 3 050 und mal 2 sind 610." },
+      { prompt: "Welche Näherung passt zu 49 × 21?", visual: "49 · 21", answers: ["ungefähr 1 000", "ungefähr 100", "ungefähr 10 000"], correct: 0, hint: "50 mal 20 sind ungefähr 1 000." }
+    ]
+  },
+  {
+    id: "g4-schriftliche-division",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Schriftlich dividieren",
+    description: "Teile auch größere Zahlen und deute Reste passend.",
+    icon: "➗",
+    questions: [
+      { prompt: "Was ist 936 ÷ 3?", visual: "936 ÷ 3", answers: ["312", "302", "321"], correct: 0, hint: "900 geteilt durch 3 sind 300; 36 geteilt durch 3 sind 12." },
+      { prompt: "Was ist 1 248 ÷ 4?", visual: "1 248 ÷ 4", answers: ["312", "321", "302"], correct: 0, hint: "1 200 geteilt durch 4 sind 300; 48 geteilt durch 4 sind 12." },
+      { prompt: "Was ist 2 835 ÷ 5?", visual: "2 835 ÷ 5", answers: ["567", "557", "576"], correct: 0, hint: "2 500 ÷ 5 = 500, 300 ÷ 5 = 60 und 35 ÷ 5 = 7." },
+      { prompt: "Was ist 4 872 ÷ 8?", visual: "4 872 ÷ 8", answers: ["609", "619", "608"], correct: 0, hint: "4 800 ÷ 8 = 600 und 72 ÷ 8 = 9." },
+      { prompt: "Was ist 2 457 ÷ 6 mit Rest?", visual: "2 457 ÷ 6", answers: ["409 Rest 3", "408 Rest 5", "410 Rest 1"], correct: 0, hint: "6 mal 409 sind 2 454; drei bleiben übrig." },
+      { prompt: "Was ist 3 276 ÷ 7?", visual: "3 276 ÷ 7", answers: ["468", "458", "478"], correct: 0, hint: "7 mal 400 sind 2 800; der Rest 476 ist 7 mal 68." },
+      { prompt: "Was ist 5 432 ÷ 9 mit Rest?", visual: "5 432 ÷ 9", answers: ["603 Rest 5", "602 Rest 7", "604 Rest 1"], correct: 0, hint: "9 mal 603 sind 5 427; fünf bleiben übrig." },
+      { prompt: "1 560 Karten werden gleichmäßig in 5 Pakete geteilt. Wie viele Karten kommen in jedes Paket?", visual: "1 560 ÷ 5", answers: ["312", "302", "315"], correct: 0, hint: "1 500 ÷ 5 = 300 und 60 ÷ 5 = 12." },
+      { prompt: "Was ist 7 200 ÷ 8?", visual: "7 200 ÷ 8", answers: ["900", "90", "9 000"], correct: 0, hint: "72 Hunderter geteilt durch 8 sind 9 Hunderter." },
+      { prompt: "Ein Bus fasst 48 Kinder. Wie viele Busse braucht eine Gruppe von 200 Kindern mindestens?", visual: "200 ÷ 48", answers: ["5 Busse", "4 Busse", "3 Busse"], correct: 0, hint: "Vier Busse fassen 192 Kinder; für die übrigen acht braucht es einen fünften." },
+      { prompt: "Was ist 6 384 ÷ 6?", visual: "6 384 ÷ 6", answers: ["1 064", "1 046", "1 164"], correct: 0, hint: "6 000 ÷ 6 = 1 000 und 384 ÷ 6 = 64." },
+      { prompt: "Wie prüfst du eine Division mit Rest?", visual: "Dividend ÷ Divisor", answers: ["Quotient × Divisor + Rest muss den Dividend ergeben", "Quotient minus Rest muss null ergeben", "Divisor plus Dividend muss den Quotienten ergeben"], correct: 0, hint: "Multipliziere den Quotienten mit dem Divisor und addiere den Rest." }
+    ]
+  },
+  {
+    id: "g4-mehrschrittige-sachaufgaben",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Knobelrunde Klasse 4",
+    title: "Knifflige Sachaufgaben",
+    description: "Wähle Rechenwege für mehrschrittige Alltagssituationen.",
+    icon: "🛍️",
+    questions: [
+      { prompt: "Eine Schule bestellt 24 Kartons mit je 36 Heften. Wie viele Hefte kommen an?", visual: "24 · 36", answers: ["864", "824", "884"], correct: 0, hint: "24 mal 30 sind 720 und mal 6 sind 144." },
+      { prompt: "Ein Ausflug kostet 18 Euro pro Kind. 27 Kinder fahren mit. Wie hoch sind die Gesamtkosten?", visual: "18 € · 27", answers: ["486 Euro", "476 Euro", "496 Euro"], correct: 0, hint: "18 mal 20 sind 360; 18 mal 7 sind 126." },
+      { prompt: "Für 240 Kinder werden Tische mit je 8 Plätzen aufgestellt. Wie viele Tische braucht man?", visual: "240 ÷ 8", answers: ["30", "28", "32"], correct: 0, hint: "24 Zehner geteilt durch 8 sind 3 Zehner." },
+      { prompt: "Ein Museum öffnet um 9:15 Uhr. Eine Führung dauert 1 Stunde 40 Minuten. Wann endet sie?", visual: "9:15 + 1 h 40 min", answers: ["10:55 Uhr", "10:45 Uhr", "11:05 Uhr"], correct: 0, hint: "Eine Stunde nach 9:15 ist 10:15; weitere 40 Minuten ergeben 10:55." },
+      { prompt: "Ein Verein sammelt 1 250 Euro. Er gibt 475 Euro für Material und 280 Euro für Transport aus. Wie viel bleibt?", visual: "1 250 − 475 − 280", answers: ["495 Euro", "505 Euro", "485 Euro"], correct: 0, hint: "1 250 − 475 = 775; 775 − 280 = 495." },
+      { prompt: "Ein Garten ist 12 m lang und 8 m breit. Wie viele Meter Zaun braucht man außen herum?", visual: "Rechteck 12 m × 8 m", answers: ["40 m", "96 m", "20 m"], correct: 0, hint: "Der Umfang ist 12 + 8 + 12 + 8." },
+      { prompt: "Eine Wandergruppe geht 3 km 450 m und danach 2 km 800 m. Wie weit ist sie insgesamt gegangen?", visual: "3 km 450 m + 2 km 800 m", answers: ["6 km 250 m", "5 km 1 250 m", "6 km 150 m"], correct: 0, hint: "3 450 m + 2 800 m = 6 250 m." },
+      { prompt: "Für 6 Körbe werden je 18 Äpfel gebraucht. Es liegen schon 75 Äpfel bereit. Wie viele fehlen noch?", visual: "6 · 18 − 75", answers: ["33", "108", "43"], correct: 0, hint: "Sechs mal 18 sind 108; 108 minus 75 ist 33." },
+      { prompt: "Ein Theater hat 16 Reihen mit je 24 Sitzen. 350 Karten sind verkauft. Wie viele Sitze bleiben frei?", visual: "16 · 24 − 350", answers: ["34", "44", "24"], correct: 0, hint: "16 mal 24 sind 384; 384 minus 350 ist 34." },
+      { prompt: "Vier Kinder teilen 3 Euro 60 Cent gleichmäßig. Wie viel bekommt jedes Kind?", visual: "360 ct ÷ 4", answers: ["90 Cent", "80 Cent", "60 Cent"], correct: 0, hint: "360 Cent geteilt durch 4 sind 90 Cent." },
+      { prompt: "Ein Zug fährt um 13:48 Uhr ab und kommt um 15:06 Uhr an. Wie lange dauert die Fahrt?", visual: "13:48 → 15:06", answers: ["1 Stunde 18 Minuten", "1 Stunde 22 Minuten", "2 Stunden 18 Minuten"], correct: 0, hint: "Von 13:48 bis 14:48 ist eine Stunde, danach noch 18 Minuten." },
+      { prompt: "Für 5 Gruppen werden je 28 Namensschilder gedruckt. 150 Blätter sind vorhanden. Wie viele bleiben übrig?", visual: "150 − 5 · 28", answers: ["10", "20", "12"], correct: 0, hint: "Fünf mal 28 sind 140; von 150 bleiben 10." }
+    ]
+  },
+  {
+    id: "g4-groessen",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Größen, Zeit und Geld",
+    description: "Wandle Einheiten um und rechne mit gemischten Größen.",
+    icon: "📏",
+    questions: [
+      { prompt: "Wie viele Meter sind 4 km 250 m?", visual: "4 km 250 m = ? m", answers: ["4 250 m", "4 025 m", "425 m"], correct: 0, hint: "Vier Kilometer sind 4 000 Meter; dazu kommen 250." },
+      { prompt: "Wie viele Millimeter sind 6 cm 4 mm?", visual: "6 cm 4 mm = ? mm", answers: ["64 mm", "604 mm", "10 mm"], correct: 0, hint: "Sechs Zentimeter sind 60 Millimeter; dazu kommen 4." },
+      { prompt: "Wie viele Gramm sind 2 kg 350 g?", visual: "2 kg 350 g = ? g", answers: ["2 350 g", "2 035 g", "235 g"], correct: 0, hint: "Zwei Kilogramm sind 2 000 Gramm." },
+      { prompt: "Wie viele Milliliter sind 2 l 250 ml?", visual: "2 l 250 ml = ? ml", answers: ["2 250 ml", "2 025 ml", "250 ml"], correct: 0, hint: "Zwei Liter sind 2 000 Milliliter." },
+      { prompt: "Wie viele Minuten sind 2 Stunden 15 Minuten?", visual: "2 h 15 min = ? min", answers: ["135 min", "125 min", "215 min"], correct: 0, hint: "Zwei Stunden sind 120 Minuten; dazu kommen 15." },
+      { prompt: "Wie viele Sekunden sind 3 Minuten?", visual: "3 min = ? s", answers: ["180 s", "30 s", "300 s"], correct: 0, hint: "Eine Minute hat 60 Sekunden; dreimal 60 sind 180." },
+      { prompt: "Ein Seil ist 5 m lang. Davon werden 175 cm abgeschnitten. Wie viel bleibt?", visual: "500 cm − 175 cm", answers: ["325 cm", "375 cm", "425 cm"], correct: 0, hint: "Fünf Meter sind 500 Zentimeter; 500 minus 175 ist 325." },
+      { prompt: "Wie viel sind 3 Euro 45 Cent in Cent?", visual: "3 € 45 ct = ? ct", answers: ["345 ct", "3045 ct", "3 045 ct"], correct: 0, hint: "Drei Euro sind 300 Cent; dazu kommen 45." },
+      { prompt: "Ein Film beginnt um 17:35 Uhr und dauert 1 Stunde 50 Minuten. Wann endet er?", visual: "17:35 + 1 h 50 min", answers: ["19:25 Uhr", "19:15 Uhr", "18:85 Uhr"], correct: 0, hint: "Eine Stunde später ist 18:35; weitere 50 Minuten ergeben 19:25." },
+      { prompt: "Welche Menge ist schwerer?", visual: "1 kg 200 g oder 1 150 g", answers: ["1 kg 200 g", "1 150 g", "Beide gleich"], correct: 0, hint: "1 kg 200 g sind 1 200 g." },
+      { prompt: "Wie viele Viertelstunden sind 1 Stunde 30 Minuten?", visual: "90 min ÷ 15 min", answers: ["6", "5", "4"], correct: 0, hint: "90 geteilt durch 15 sind sechs Viertelstunden." },
+      { prompt: "Ein Messbecher fasst 500 ml. Wie viele volle Becher ergeben 2 Liter?", visual: "2 l ÷ 500 ml", answers: ["4", "2", "5"], correct: 0, hint: "2 Liter sind 2 000 ml; geteilt durch 500 sind vier." }
+    ]
+  },
+  {
+    id: "g4-brueche",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Knobelrunde Klasse 4",
+    title: "Brüche und Anteile",
+    description: "Vergleiche einfache Brüche und berechne Anteile.",
+    icon: "🍕",
+    questions: [
+      { prompt: "Welcher Bruch ist größer?", visual: "½ oder ¼", answers: ["½", "¼", "Beide gleich"], correct: 0, hint: "Eine Hälfte ist größer als ein Viertel." },
+      { prompt: "Wie viele Viertel sind drei Viertel?", visual: "¾", answers: ["3 Viertel", "2 Viertel", "4 Viertel"], correct: 0, hint: "Die Zahl oben im Bruch zeigt hier drei Viertelstücke." },
+      { prompt: "Was ist ein Viertel von 28?", visual: "28 ÷ 4", answers: ["7", "6", "8"], correct: 0, hint: "28 geteilt in vier gleich große Teile ergibt 7." },
+      { prompt: "Was sind drei Viertel von 20?", visual: "¾ von 20", answers: ["15", "10", "5"], correct: 0, hint: "Ein Viertel von 20 ist 5; drei Viertel sind 15." },
+      { prompt: "Welche Menge ist eine Hälfte von 1 Liter?", visual: "½ l", answers: ["500 ml", "250 ml", "750 ml"], correct: 0, hint: "Die Hälfte von 1 000 ml ist 500 ml." },
+      { prompt: "Welche Bruchzahl ist gleich einer Hälfte?", visual: "½ = ?", answers: ["2/4", "1/4", "3/4"], correct: 0, hint: "Zwei von vier gleichen Teilen bilden die Hälfte." },
+      { prompt: "Ein Kuchen hat 8 gleich große Stücke. Es bleiben 3 Stücke übrig. Welcher Teil bleibt?", visual: "3 von 8 Stücken", answers: ["3/8", "5/8", "1/3"], correct: 0, hint: "Drei von insgesamt acht Stücken sind 3/8." },
+      { prompt: "Was ist ein Viertel von 1 Stunde?", visual: "60 min ÷ 4", answers: ["15 Minuten", "20 Minuten", "30 Minuten"], correct: 0, hint: "60 geteilt durch 4 sind 15 Minuten." },
+      { prompt: "Welche Menge ist kleiner?", visual: "¼ l oder ¾ l", answers: ["¼ l", "¾ l", "Beide gleich"], correct: 0, hint: "Ein Viertel ist weniger als drei Viertel." },
+      { prompt: "Ein Band ist 80 cm lang. Wie lang ist die Hälfte?", visual: "80 cm ÷ 2", answers: ["40 cm", "20 cm", "60 cm"], correct: 0, hint: "Die Hälfte von 80 Zentimetern ist 40." },
+      { prompt: "Eine Schokolade ist in 12 gleich große Stücke geteilt. Vier Stücke werden gegessen. Welcher Teil wurde gegessen?", visual: "4 von 12", answers: ["4/12", "8/12", "1/4"], correct: 0, hint: "Vier von insgesamt zwölf Stücken sind 4/12." },
+      { prompt: "Wie viel ist ein Viertel von 100 Euro?", visual: "100 € ÷ 4", answers: ["25 Euro", "20 Euro", "40 Euro"], correct: 0, hint: "100 geteilt durch 4 ist 25." }
+    ]
+  },
+  {
+    id: "g4-geometrie",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Geometrie, Maßstab und Symmetrie",
+    description: "Untersuche Netze, Spiegelungen und maßstäbliche Pläne.",
+    icon: "📐",
+    questions: [
+      { prompt: "Welche Eigenschaft hat jeder rechte Winkel?", visual: "∟", answers: ["Er ist genau 90 Grad", "Er ist immer kleiner als 45 Grad", "Er ist ein ganzer Kreis"], correct: 0, hint: "Ein rechter Winkel misst 90 Grad." },
+      { prompt: "Wie viele rechte Winkel hat ein Quadrat?", visual: "□", answers: ["4", "2", "6"], correct: 0, hint: "Jede der vier Ecken eines Quadrats ist ein rechter Winkel." },
+      { prompt: "Welche Flächen braucht ein Würfelnetz?", visual: "⬜ ⬜ ⬜", answers: ["6 Quadrate", "4 Dreiecke", "2 Kreise"], correct: 0, hint: "Ein Würfel hat sechs quadratische Flächen." },
+      { prompt: "Was bedeutet ein Maßstab 1 cm : 2 m auf einem Plan?", visual: "📏 🗺️", answers: ["1 cm im Plan entspricht 2 m in Wirklichkeit", "2 cm im Plan sind immer 1 mm", "Der Plan ist doppelt so groß wie echt"], correct: 0, hint: "Der Maßstab vergleicht eine Planlänge mit der wirklichen Länge." },
+      { prompt: "Ein Weg ist im Plan 3 cm lang. Der Maßstab lautet 1 cm entspricht 5 m. Wie lang ist der Weg wirklich?", visual: "3 cm · 5 m", answers: ["15 m", "8 m", "35 m"], correct: 0, hint: "Drei Plan-Zentimeter entsprechen dreimal fünf Metern." },
+      { prompt: "Was bedeutet „achsensymmetrisch“?", visual: "🦋", answers: ["Beide Seiten passen an einer Linie spiegelbildlich zusammen", "Die Figur hat immer vier Seiten", "Die Figur ist immer ein Körper"], correct: 0, hint: "An der Symmetrieachse passen die beiden Hälften als Spiegelbilder." },
+      { prompt: "Wie prüfst du, ob zwei Figuren deckungsgleich sind?", visual: "◻️ ◻️", answers: ["Eine Figur gedanklich oder ausgeschnitten auf die andere legen", "Nur ihre Farben vergleichen", "Ihre Namen alphabetisch ordnen"], correct: 0, hint: "Deckungsgleiche Figuren passen genau aufeinander." },
+      { prompt: "Welche Form hat genau ein Paar paralleler Seiten?", visual: "⏢", answers: ["Ein Trapez", "Ein Kreis", "Ein gleichseitiges Dreieck"], correct: 0, hint: "Ein Trapez hat ein Paar paralleler Seiten." },
+      { prompt: "Was ist ein Quadernetz?", visual: "📦", answers: ["Ein Muster aus sechs Rechtecken, das zu einem Quader gefaltet werden kann", "Ein Kreis mit einer Linie", "Eine Liste mit Würfelzahlen"], correct: 0, hint: "Die Flächen des Netzes werden zu den Seiten eines Quaders gefaltet." },
+      { prompt: "Welche Figur hat vier gleich lange Seiten und vier rechte Winkel?", visual: "□", answers: ["Quadrat", "Rechteck mit ungleichen Seiten", "Dreieck"], correct: 0, hint: "Ein Quadrat hat vier gleich lange Seiten und vier rechte Winkel." },
+      { prompt: "Ein Würfelgebäude hat 3 Würfel unten und 2 darüber. Wie viele Würfel sind es insgesamt?", visual: "🧊🧊🧊 + 🧊🧊", answers: ["5", "6", "4"], correct: 0, hint: "Drei plus zwei Würfel sind fünf." },
+      { prompt: "Welche Zeichnung zeigt am besten einen Weg von oben gesehen?", visual: "🗺️", answers: ["Ein Lageplan", "Ein Porträt", "Ein Gedicht"], correct: 0, hint: "Ein Lageplan stellt Orte und Wege aus der Vogelperspektive dar." }
+    ]
+  },
+  {
+    id: "g4-flaeche-volumen",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Knobelrunde Klasse 4",
+    title: "Flächen und Rauminhalte",
+    description: "Zähle Einheitsquadrate und Würfel zum Vergleichen.",
+    icon: "🧊",
+    questions: [
+      { prompt: "Ein Rechteck bedeckt 6 Reihen mit je 4 Kästchen. Wie viele Kästchen sind es?", visual: "6 · 4", answers: ["24", "20", "10"], correct: 0, hint: "Sechs Viererreihen enthalten 24 Kästchen." },
+      { prompt: "Ein Quadrat hat 5 Kästchen pro Seite. Wie viele Einheitsquadrate bedecken es?", visual: "5 · 5", answers: ["25", "10", "20"], correct: 0, hint: "Fünf Reihen mit je fünf Kästchen sind 25." },
+      { prompt: "Ein Körper besteht aus 4 Schichten mit je 6 Einheitswürfeln. Wie viele Würfel sind es?", visual: "4 · 6", answers: ["24", "10", "20"], correct: 0, hint: "Vier Sechsergruppen sind 24 Würfel." },
+      { prompt: "Welche Fläche ist größer: 3 Reihen mit je 8 Kästchen oder 4 Reihen mit je 6?", visual: "3 · 8 oder 4 · 6", answers: ["Beide gleich groß", "3 · 8 ist größer", "4 · 6 ist größer"], correct: 0, hint: "3 mal 8 und 4 mal 6 ergeben beide 24." },
+      { prompt: "Ein Rechteck hat 7 Kästchen Länge und 3 Kästchen Breite. Wie viele Kästchen bedeckt es?", visual: "7 · 3", answers: ["21", "10", "24"], correct: 0, hint: "Sieben Reihen mit je drei Kästchen sind 21." },
+      { prompt: "Ein Würfelgebäude hat 2 Reihen, 3 Spalten und 2 Schichten. Wie viele Würfel sind es?", visual: "2 · 3 · 2", answers: ["12", "7", "10"], correct: 0, hint: "Zwei mal drei mal zwei ergibt zwölf Würfel." },
+      { prompt: "Welche Einheit passt zum Rauminhalt eines Körpers aus Einheitswürfeln?", visual: "🧊", answers: ["Anzahl der Einheitswürfel", "Zentimeter pro Sekunde", "Grad Celsius"], correct: 0, hint: "Der Rauminhalt kann durch das Zählen der Einheitswürfel verglichen werden." },
+      { prompt: "Ein Rechteck ist 9 Kästchen lang und 2 Kästchen breit. Wie viele Kästchen sind innen?", visual: "9 · 2", answers: ["18", "11", "22"], correct: 0, hint: "Neun Zweierreihen ergeben 18 Einheitsquadrate." },
+      { prompt: "Zwei gleich große Kästchenflächen werden zusammengelegt: 12 Kästchen und 8 Kästchen. Wie viele sind es?", visual: "12 + 8", answers: ["20", "4", "96"], correct: 0, hint: "Zwölf plus acht ist zwanzig." },
+      { prompt: "Ein Würfelgebäude enthält 18 Würfel. Eine Schicht hat 6 Würfel. Wie viele Schichten sind es?", visual: "18 ÷ 6", answers: ["3", "4", "6"], correct: 0, hint: "18 geteilt durch 6 ist 3." },
+      { prompt: "Welche Fläche ist größer?", visual: "5 · 4 oder 6 · 3 Kästchen", answers: ["5 · 4", "6 · 3", "Beide gleich"], correct: 0, hint: "Fünf mal vier sind 20; sechs mal drei sind 18." },
+      { prompt: "Warum zählt man beim Rauminhalt alle Einheitswürfel in einem Körper?", visual: "📦 🧊", answers: ["Damit man vergleichen kann, wie viel Raum der Körper einnimmt", "Damit man seine Farbe bestimmt", "Damit man seine Temperatur misst"], correct: 0, hint: "Die Anzahl gleich großer Würfel zeigt den Rauminhalt vergleichbar an." }
+    ]
+  },
+  {
+    id: "g4-daten-zufall",
+    subject: "mathe",
+    subjectName: "Mathe",
+    level: "Klasse 4",
+    title: "Daten, Zufall und Möglichkeiten",
+    description: "Interpretiere Darstellungen und zähle Kombinationen systematisch.",
+    icon: "📊",
+    questions: [
+      { prompt: "Ein Säulendiagramm zeigt 36 Stimmen für Radfahren und 29 für Schwimmen. Wie viele Stimmen sind es zusammen?", visual: "🚲 36 · 🏊 29", answers: ["65", "7", "1 044"], correct: 0, hint: "36 plus 29 ist 65." },
+      { prompt: "Ein Fahrplan zeigt Abfahrt 10:42 Uhr und Ankunft 11:18 Uhr. Wie lange dauert die Fahrt?", visual: "10:42 → 11:18", answers: ["36 Minuten", "26 Minuten", "1 Stunde 36 Minuten"], correct: 0, hint: "Von 10:42 bis 11:00 sind 18 Minuten und danach noch 18." },
+      { prompt: "Ein Beutel enthält 9 blaue und 1 gelbe Kugel. Welche Farbe ist wahrscheinlicher?", visual: "🔵 × 9 · 🟡 × 1", answers: ["Blau", "Gelb", "Beide gleich wahrscheinlich"], correct: 0, hint: "Blaue Kugeln sind häufiger im Beutel." },
+      { prompt: "Es gibt 4 T-Shirts und 3 Hosen. Wie viele verschiedene Outfits aus einem Shirt und einer Hose gibt es?", visual: "4 · 3", answers: ["12", "7", "10"], correct: 0, hint: "Jedes der vier Shirts passt zu drei Hosen." },
+      { prompt: "Eine Tabelle zeigt 125 Besucher am Samstag und 175 am Sonntag. Wie viele kamen am Wochenende?", visual: "125 + 175", answers: ["300", "250", "350"], correct: 0, hint: "125 plus 175 sind 300 Besucher." },
+      { prompt: "Auf einem normalen Würfel liegen die Zahlen 1 bis 6. Was ist beim Würfeln einer 7 richtig?", visual: "🎲 1–6", answers: ["Unmöglich", "Sicher", "Wahrscheinlicher als eine 6"], correct: 0, hint: "Eine 7 steht nicht auf dem Würfel." },
+      { prompt: "Ein Rad hat vier gleich große Felder: rot, blau, grün und gelb. Welche Aussage stimmt?", visual: "🔴 🔵 🟢 🟡", answers: ["Jede Farbe hat dieselbe Chance", "Rot ist sicher", "Gelb ist unmöglich"], correct: 0, hint: "Gleich große Felder bedeuten gleiche Chancen." },
+      { prompt: "Eine Tabelle zeigt 240 kg Papier gesammelt. 85 kg werden zuerst abgeholt. Wie viel bleibt?", visual: "240 − 85", answers: ["155 kg", "165 kg", "145 kg"], correct: 0, hint: "240 minus 80 ist 160; minus weitere 5 sind 155." },
+      { prompt: "Mit den Ziffern 2, 4 und 6 sollst du zweistellige Zahlen ohne Wiederholung bilden. Wie viele gibt es?", visual: "2 · 3", answers: ["6", "3", "9"], correct: 0, hint: "Für die erste Stelle gibt es 3 Möglichkeiten, für die zweite jeweils 2." },
+      { prompt: "Ein Diagramm vergleicht die Temperatur von Montag bis Freitag. Was sollte die senkrechte Achse zeigen?", visual: "🌡️ 📈", answers: ["Temperaturwerte", "Wochentage", "Namen der Kinder"], correct: 0, hint: "Die senkrechte Achse kann die gemessenen Temperaturen darstellen." },
+      { prompt: "Ein Glücksrad hat 3 von 4 gleich großen Feldern grün. Welche Farbe ist wahrscheinlicher?", visual: "🟢 🟢 🟢 🟠", answers: ["Grün", "Orange", "Beide gleich"], correct: 0, hint: "Drei Viertel der Felder sind grün und nur eines orange." },
+      { prompt: "Warum ist eine geordnete Tabelle beim Vergleichen vieler Werte nützlich?", visual: "📋", answers: ["Werte lassen sich leichter finden und vergleichen", "Sie verändert die gemessenen Werte", "Sie ersetzt jede Messung"], correct: 0, hint: "Eine Tabelle ordnet Daten übersichtlich." }
+    ]
+  },
+  {
+    id: "g4-gemeinschaft-medien",
+    subject: "hsu",
+    subjectName: "Welt entdecken",
+    level: "Start Klasse 4",
+    title: "Gemeinschaft, Demokratie und Medien",
+    description: "Wäge Interessen ab und prüfe Medienbotschaften kritisch.",
+    icon: "🤝",
+    questions: [
+      { prompt: "Die Gemeinde plant einen neuen Spielplatz. Was hilft bei einer fairen Entscheidung?", visual: "🏘️ 🛝", answers: ["Bedürfnisse verschiedener Gruppen anhören und abwägen", "Nur die Meinung einer Person beachten", "Alle Vorschläge ungelesen verwerfen"], correct: 0, hint: "Eine gute Entscheidung berücksichtigt verschiedene Interessen und das Gemeinwohl." },
+      { prompt: "Was bedeutet eine demokratische Mehrheitsentscheidung?", visual: "🗳️", answers: ["Die Möglichkeit mit den meisten Stimmen wird gewählt", "Die lauteste Person entscheidet allein", "Niemand darf seine Meinung äußern"], correct: 0, hint: "Bei einer Abstimmung zählt, welche Möglichkeit die meisten Stimmen erhält." },
+      { prompt: "Welche Aufgabe kann ein Gemeinderat haben?", visual: "🏛️", answers: ["Über Angelegenheiten der Gemeinde beraten und entscheiden", "Das Wetter in jedem Land bestimmen", "Alle Schulnoten festlegen"], correct: 0, hint: "Der Gemeinderat befasst sich mit Angelegenheiten des Ortes." },
+      { prompt: "Was ist ein Kinderrecht?", visual: "📚", answers: ["Recht auf Schutz und Bildung", "Recht, andere zu verletzen", "Recht, alle Regeln abzuschaffen"], correct: 0, hint: "Kinder haben unter anderem ein Recht auf Schutz und Bildung." },
+      { prompt: "Ein Video zeigt eine unglaubliche Behauptung. Was ist ein guter erster Schritt?", visual: "📱 🔍", answers: ["Quelle und weitere verlässliche Informationen prüfen", "Es sofort ungeprüft weiterschicken", "Annehmen, dass jedes Video wahr ist"], correct: 0, hint: "Prüfe, wer das Video veröffentlicht hat und ob andere zuverlässige Quellen es bestätigen." },
+      { prompt: "Woran erkennst du möglicherweise, dass ein Beitrag Werbung ist?", visual: "📺 🛍️", answers: ["Er versucht, ein Produkt oder Angebot attraktiv zu machen", "Er enthält immer eine Wetterkarte", "Er darf keine Bilder zeigen"], correct: 0, hint: "Werbung möchte oft zum Kaufen oder Ausprobieren anregen." },
+      { prompt: "Was ist ein überlegter Umgang mit Taschengeld?", visual: "💶", answers: ["Preis, Bedarf und verfügbares Geld vergleichen", "Alles sofort ausgeben, ohne hinzusehen", "Geld wegwerfen"], correct: 0, hint: "Vergleiche, was du brauchst und was du dir leisten kannst." },
+      { prompt: "Wie kannst du bei einem Streit in der Gruppe zu einer Lösung beitragen?", visual: "💬", answers: ["Zuhören, Gründe nennen und Kompromisse suchen", "Andere beschimpfen", "Alle Gespräche verhindern"], correct: 0, hint: "Zuhören und Kompromisse helfen bei einer friedlichen Lösung." },
+      { prompt: "Was bedeutet Gemeinwohl?", visual: "🏘️", answers: ["Das Wohl und die Bedürfnisse der Gemeinschaft berücksichtigen", "Nur den eigenen Vorteil beachten", "Alle öffentlichen Orte schließen"], correct: 0, hint: "Gemeinwohl denkt an das Zusammenleben und die Bedürfnisse vieler Menschen." },
+      { prompt: "Welche Mediennutzung ist ausgewogen?", visual: "📱 ⏰", answers: ["Bildschirmzeit mit Pausen, Bewegung und anderen Tätigkeiten verbinden", "Ohne Pause stundenlang weitermachen", "Schlaf dauerhaft durch Medien ersetzen"], correct: 0, hint: "Pausen und verschiedene Tätigkeiten unterstützen eine ausgewogene Mediennutzung." },
+      { prompt: "Warum solltest du private Daten nicht öffentlich teilen?", visual: "🔒", answers: ["Damit Unbekannte sie nicht einfach verwenden können", "Damit alle dein Passwort kennen", "Damit Werbung dich immer findet"], correct: 0, hint: "Persönliche Daten und Passwörter müssen geschützt werden." },
+      { prompt: "Welche Aussage ist eine faire Rückmeldung?", visual: "🗣️", answers: ["Ich sehe das anders, weil ich noch einen Grund habe.", "Deine Meinung ist dumm.", "Ich höre dir nie wieder zu."], correct: 0, hint: "Du kannst widersprechen, ohne die andere Person abzuwerten." }
+    ]
+  },
+  {
+    id: "g4-koerper-gesundheit",
+    subject: "hsu",
+    subjectName: "Welt entdecken",
+    level: "Klasse 4",
+    title: "Körper, Gesundheit und Hilfe",
+    description: "Schütze deine Gesundheit und weiß, wann du Hilfe holst.",
+    icon: "🩹",
+    questions: [
+      { prompt: "Welcher Teil des Auges lässt Licht hinein und hilft beim Sehen?", visual: "👁️", answers: ["Pupille", "Ohrmuschel", "Zunge"], correct: 0, hint: "Licht fällt durch die Pupille ins Auge." },
+      { prompt: "Was schützt deine Augen vor starker Sonne?", visual: "🕶️ ☀️", answers: ["Sonnenbrille mit geeignetem UV-Schutz und Schatten", "Direkt in die Sonne schauen", "Die Augen mit den Händen reiben"], correct: 0, hint: "Schütze die Augen und schaue nie direkt in die Sonne." },
+      { prompt: "Du entdeckst eine kleine Wunde. Was ist sinnvoll?", visual: "🩹", answers: ["Eine erwachsene Person informieren", "Die Wunde mit Schmutz bedecken", "Sie vor allen verstecken"], correct: 0, hint: "Eine erwachsene Person kann bei der sicheren Versorgung helfen." },
+      { prompt: "Welche Nummer wählst du bei einem ernsten Notfall?", visual: "📞", answers: ["112", "118", "101"], correct: 0, hint: "112 ist die Notrufnummer für Feuerwehr und Rettungsdienst." },
+      { prompt: "Welche Information ist beim Notruf wichtig?", visual: "📞 📍", answers: ["Wo der Notfall ist und was geschehen ist", "Welche Farbe dein Fahrrad hat", "Was du gestern gegessen hast"], correct: 0, hint: "Ort und Situation helfen den Rettungskräften." },
+      { prompt: "Was kannst du tun, wenn jemand sich stark verletzt hat?", visual: "🚑", answers: ["Erwachsene holen und den Notruf absetzen lassen", "Die Person allein lassen", "Sie zum Weiterlaufen drängen"], correct: 0, hint: "Bei ernsten Verletzungen braucht die Person sofort Hilfe." },
+      { prompt: "Was ist wichtig, wenn jemand deine körperlichen Grenzen nicht respektiert?", visual: "🛑", answers: ["Stopp sagen und einer Vertrauensperson davon erzählen", "Es für immer geheim halten", "So tun, als müsstest du es akzeptieren"], correct: 0, hint: "Du darfst Nein sagen und dir Unterstützung holen." },
+      { prompt: "Was unterstützt Gesundheit im Alltag?", visual: "🚶 💧", answers: ["Bewegung, ausreichend Schlaf und Trinken", "Nie Pausen machen", "Den ganzen Tag nur Süßigkeiten essen"], correct: 0, hint: "Bewegung, Erholung und Trinken sind wichtige Bestandteile eines gesunden Alltags." },
+      { prompt: "Warum kann regelmäßiges Händewaschen vor dem Essen sinnvoll sein?", visual: "🧼", answers: ["Es entfernt Schmutz und viele Keime", "Es macht Hände unsichtbar", "Es ersetzt jede Mahlzeit"], correct: 0, hint: "Waschen hilft, Schmutz und Keime von den Händen zu entfernen." },
+      { prompt: "Was solltest du bei einer Verbrennung nicht tun?", visual: "🔥", answers: ["Butter oder Öl auf die Stelle streichen", "Eine erwachsene Person holen", "Bei ernster Verletzung Hilfe rufen"], correct: 0, hint: "Butter oder Öl sind keine geeignete Behandlung für Verbrennungen." },
+      { prompt: "Was kann bei Kummer oder Stress helfen?", visual: "💬", answers: ["Mit einer vertrauten Person sprechen", "Alle Gefühle verstecken müssen", "Jemand anderen absichtlich verletzen"], correct: 0, hint: "Eine Vertrauensperson kann zuhören und Unterstützung geben." },
+      { prompt: "Was tust du, wenn eine verletzte Person bewusstlos ist?", visual: "🚨", answers: ["Sofort eine erwachsene Person holen und den Notruf veranlassen", "Ihr Essen geben", "Sie allein lassen und weggehen"], correct: 0, hint: "Bewusstlosigkeit ist ein Notfall: Hol sofort Hilfe." }
+    ]
+  },
+  {
+    id: "g4-wald-gewaesser",
+    subject: "hsu",
+    subjectName: "Welt entdecken",
+    level: "Start Klasse 4",
+    title: "Wald, Gewässer und Verantwortung",
+    description: "Erkläre Lebensräume und überlege, wie Menschen sie beeinflussen.",
+    icon: "🌲",
+    questions: [
+      { prompt: "Wie schützen sich Fische vor dem Austrocknen und bewegen sich im Wasser fort?", visual: "🐟", answers: ["Sie leben im Wasser und nutzen Flossen zur Bewegung", "Sie tragen Federn und fliegen", "Sie atmen durch Blätter"], correct: 0, hint: "Fische leben im Wasser und bewegen sich mit Flossen." },
+      { prompt: "Welche Reihenfolge passt zur Entwicklung eines Schmetterlings?", visual: "🦋", answers: ["Ei, Raupe, Puppe, Schmetterling", "Raupe, Ei, Vogel, Puppe", "Puppe, Fisch, Ei, Schmetterling"], correct: 0, hint: "Der Schmetterling entwickelt sich über Ei, Raupe und Puppe." },
+      { prompt: "Warum sind abgestorbene Bäume im Wald nicht immer nutzlos?", visual: "🌳 🍄", answers: ["Sie bieten Lebensraum und Nahrung für viele Arten", "Sie verhindern grundsätzlich jedes Pflanzenwachstum", "Sie verwandeln sich sofort in Tiere"], correct: 0, hint: "Totholz ist Lebensraum für Pilze, Insekten und andere Lebewesen." },
+      { prompt: "Was kann passieren, wenn Schadstoffe in einen See gelangen?", visual: "🏭 💧", answers: ["Wasserlebewesen und Lebensräume können geschädigt werden", "Das Wasser wird automatisch sauberer", "Alle Pflanzen wachsen gleich gut"], correct: 0, hint: "Schadstoffe können Tiere, Pflanzen und Wasserqualität beeinträchtigen." },
+      { prompt: "Was hilft, den Lebensraum eines Wildtiers zu schützen?", visual: "🦌 🌲", answers: ["Abstand halten und Tiere nicht füttern oder stören", "Nester anfassen", "Müll im Wald zurücklassen"], correct: 0, hint: "Abstand und Ruhe helfen, Wildtiere nicht zu stören." },
+      { prompt: "Welche Nahrungskette ist plausibel?", visual: "🌿 ➜ 🐛 ➜ 🐦", answers: ["Pflanze, Raupe, Vogel", "Vogel, Stein, Pflanze", "Fahrrad, Raupe, Wolke"], correct: 0, hint: "Eine Raupe kann Pflanzen fressen und Vögeln als Nahrung dienen." },
+      { prompt: "Warum können regionale Lebensmittel einen kürzeren Transportweg haben?", visual: "🥕 🚜", answers: ["Sie werden in der Nähe angebaut oder hergestellt", "Sie wachsen nur im Flugzeug", "Sie brauchen grundsätzlich keine Ernte"], correct: 0, hint: "Regional bedeutet, dass die Lebensmittel aus der näheren Umgebung kommen." },
+      { prompt: "Warum ist es sinnvoll, auf die Herkunft von Lebensmitteln zu achten?", visual: "🍎 🗺️", answers: ["Man kann Transportwege und Produktionsbedingungen mitbedenken", "Damit jedes Essen gleich schmeckt", "Damit Lebensmittel keine Nährstoffe haben"], correct: 0, hint: "Herkunft hilft, über Transport und Erzeugung nachzudenken." },
+      { prompt: "Welcher Baum ist ein Nadelbaum und behält seine Nadeln meist im Winter?", visual: "🌲", answers: ["Fichte", "Buche", "Ahorn"], correct: 0, hint: "Fichten sind Nadelbäume und bleiben meist grün." },
+      { prompt: "Was kann ein Teichfrosch an seinem Lebensraum nutzen?", visual: "🐸 🌾", answers: ["Wasser zum Leben und Uferpflanzen als Schutz", "Schnee als Nahrung im Sommer", "Eine Baumhöhle tief im Meer"], correct: 0, hint: "Teichfrösche leben an Gewässern und nutzen dort Wasser und Pflanzen." },
+      { prompt: "Wie beeinflusst das Fällen vieler Bäume den Wald?", visual: "🪓 🌲", answers: ["Lebensräume können kleiner werden und sich verändern", "Der Wald wird automatisch größer", "Alle Tiere bekommen mehr Nistplätze"], correct: 0, hint: "Weniger Bäume können Lebensräume und Nahrungsangebote verändern." },
+      { prompt: "Was kannst du tun, wenn du ein verletztes Wildtier findest?", visual: "🦔", answers: ["Abstand halten und eine erwachsene Person informieren", "Es ohne Schutz nach Hause nehmen", "Es mit ungeeignetem Futter füttern"], correct: 0, hint: "Eine erwachsene Person kann passende Hilfe oder eine Wildtierstation kontaktieren." }
+    ]
+  },
+  {
+    id: "g4-strom-energie-feuer",
+    subject: "hsu",
+    subjectName: "Welt entdecken",
+    level: "Klasse 4",
+    title: "Elektrizität, Energie und Brandschutz",
+    description: "Untersuche Stromkreise und handle bei Gefahr richtig.",
+    icon: "⚡",
+    questions: [
+      { prompt: "Was muss in einem einfachen Stromkreis geschlossen sein, damit die Lampe leuchtet?", visual: "🔋 ─ 💡", answers: ["Der Weg von der Batterie durch die Lampe zurück", "Nur ein einzelnes loses Kabel", "Der Deckel der Lampe"], correct: 0, hint: "Strom kann nur in einem geschlossenen Stromkreis fließen." },
+      { prompt: "Welcher Gegenstand leitet elektrischen Strom gut?", visual: "🔩", answers: ["Ein Metalllöffel", "Ein Gummiband", "Ein Stück trockenes Papier"], correct: 0, hint: "Metalle wie Eisen und Kupfer sind elektrische Leiter." },
+      { prompt: "Was ist die Aufgabe eines Schalters im Stromkreis?", visual: "🔘", answers: ["Den Stromkreis öffnen oder schließen", "Die Batterie in Licht verwandeln", "Das Kabel kürzer schreiben"], correct: 0, hint: "Ein Schalter kann den Stromfluss unterbrechen oder ermöglichen." },
+      { prompt: "Warum sollst du niemals Gegenstände in eine Steckdose stecken?", visual: "⚡", answers: ["Strom kann lebensgefährlich sein", "Die Steckdose kann davon lesen", "Gegenstände werden immer zu Batterien"], correct: 0, hint: "Steckdosen sind gefährlich; halte Gegenstände davon fern." },
+      { prompt: "Welche Energiequelle erneuert sich natürlich?", visual: "☀️", answers: ["Sonne", "Kohle", "Erdöl"], correct: 0, hint: "Sonnenenergie erneuert sich natürlich." },
+      { prompt: "Welche drei Dinge braucht ein Feuer zum Brennen?", visual: "🔥", answers: ["Brennstoff, Wärme und Sauerstoff", "Wasser, Eis und Schatten", "Glas, Papier und Windstille"], correct: 0, hint: "Feuer braucht Brennstoff, genügend Wärme und Sauerstoff." },
+      { prompt: "Wie kannst du ein kleines Feuer sicher melden?", visual: "🚨", answers: ["Erwachsene warnen und den Notruf veranlassen", "Es verheimlichen", "Allein Wasser über ein unbekanntes Gerät schütten"], correct: 0, hint: "Warne Erwachsene und bring dich in Sicherheit." },
+      { prompt: "Warum kann Wasser bei einem brennenden Elektrogerät gefährlich sein?", visual: "🔥 🔌", answers: ["Es kann elektrischen Strom leiten", "Es macht jedes Gerät automatisch sicher", "Es löscht immer ohne Gefahr"], correct: 0, hint: "Bei elektrischen Geräten darfst du nicht einfach Wasser verwenden; hol eine erwachsene Person." },
+      { prompt: "Was kannst du tun, um Strom zu sparen?", visual: "💡", answers: ["Geräte ausschalten, wenn sie nicht gebraucht werden", "Licht in leeren Räumen anlassen", "Das Ladegerät immer eingesteckt lassen"], correct: 0, hint: "Nicht benötigte Geräte auszuschalten spart Energie." },
+      { prompt: "Welche Hülle wird oft um ein Stromkabel gelegt?", visual: "🔌", answers: ["Isolierender Kunststoff", "Nasses Papier", "Metallfolie ohne Schutz"], correct: 0, hint: "Kunststoff leitet schlecht und kann vor Berührung des Leiters schützen." },
+      { prompt: "Was solltest du bei einem Feueralarm in der Schule tun?", visual: "🚨 🏫", answers: ["Ruhig dem Fluchtweg und den Anweisungen folgen", "Zurücklaufen, um etwas zu holen", "Dich im Raum verstecken"], correct: 0, hint: "Bleib ruhig und folge dem vereinbarten Fluchtweg." },
+      { prompt: "Welche Aussage über Windenergie ist richtig?", visual: "🌬️ ⚡", answers: ["Wind kann Turbinen antreiben und Strom erzeugen", "Wind entsteht nur in Batterien", "Windräder verbrennen immer Kohle"], correct: 0, hint: "Windräder wandeln die Bewegung des Windes in elektrische Energie um." }
+    ]
+  },
+  {
+    id: "g4-wasserkreislauf-umwelt",
+    subject: "hsu",
+    subjectName: "Welt entdecken",
+    level: "Klasse 4",
+    title: "Wasser, Wetter und Umwelt",
+    description: "Erkläre den Wasserkreislauf und untersuche Wasserverbrauch.",
+    icon: "💧",
+    questions: [
+      { prompt: "Was treibt den Wasserkreislauf wesentlich an?", visual: "☀️ 💧", answers: ["Die Wärme der Sonne", "Das Licht einer Taschenlampe im Haus", "Ein Kühlschrank im Meer"], correct: 0, hint: "Sonnenwärme lässt Wasser verdunsten." },
+      { prompt: "Was bedeutet Verdunstung?", visual: "☀️ 🫧", answers: ["Flüssiges Wasser wird zu Wasserdampf", "Wasserdampf wird zu Stein", "Eis wird zu Metall"], correct: 0, hint: "Bei der Verdunstung geht Wasser in die gasförmige Form über." },
+      { prompt: "Wie bilden sich Wolkentröpfchen?", visual: "☁️", answers: ["Wasserdampf kühlt ab und kondensiert", "Steine schmelzen in der Luft", "Sonnenstrahlen werden zu Sand"], correct: 0, hint: "Beim Abkühlen wird Wasserdampf zu kleinen Wassertröpfchen." },
+      { prompt: "Welche Reihenfolge beschreibt den Wasserkreislauf richtig?", visual: "💧 ➜ ☁️ ➜ 🌧️", answers: ["Verdunstung, Wolkenbildung, Niederschlag", "Niederschlag, Feuer, Metall", "Wolke, Sand, Papier"], correct: 0, hint: "Wasser verdunstet, kondensiert in Wolken und fällt als Niederschlag zurück." },
+      { prompt: "Warum ist sauberes Wasser eine wichtige Lebensgrundlage?", visual: "🚰 🌱", answers: ["Menschen, Tiere und Pflanzen brauchen Wasser", "Nur Fahrzeuge benötigen Wasser", "Lebewesen können grundsätzlich ohne Wasser leben"], correct: 0, hint: "Wasser wird von allen Lebewesen gebraucht." },
+      { prompt: "Was ist eine sinnvolle Vermutung für einen Versuch: „Löst sich Salz in Wasser?“", visual: "🧂 🧪", answers: ["Ich vermute, dass Salz sich beim Rühren verteilt und löst", "Ich weiß vorher, dass Salz zu Holz wird", "Der Versuch hat nichts mit Wasser zu tun"], correct: 0, hint: "Eine Vermutung ist eine überprüfbare Idee, die du im Versuch testest." },
+      { prompt: "Wie kannst du in einem Versuch Wasser sparen?", visual: "🚰", answers: ["Nur die benötigte Menge verwenden und Reste sinnvoll auffangen", "Den Wasserhahn ständig laufen lassen", "Sauberes Wasser absichtlich verschütten"], correct: 0, hint: "Plane den Versuch so, dass nur die nötige Wassermenge gebraucht wird." },
+      { prompt: "Was kann passieren, wenn Reinigungsmittel in einen Bach gelangen?", visual: "🧴 🌊", answers: ["Sie können Wasserlebewesen schädigen", "Der Bach wird automatisch trinkbar", "Alle Fische wachsen schneller"], correct: 0, hint: "Viele Stoffe können Gewässer und Lebewesen darin belasten." },
+      { prompt: "Welche Maßnahme schützt Trinkwasser?", visual: "💧 🛡️", answers: ["Schadstoffe richtig entsorgen und nicht in Abflüsse schütten", "Öl in den Gully gießen", "Müll im Bach verstecken"], correct: 0, hint: "Schadstoffe gehören nicht in Boden, Gully oder Gewässer." },
+      { prompt: "Warum kann ein Regenmesser nützlich sein?", visual: "🌧️ 📏", answers: ["Er sammelt und misst gefallenen Regen", "Er misst die Lautstärke des Windes", "Er sagt die Farbe des Himmels voraus"], correct: 0, hint: "Ein Regenmesser hilft, die Niederschlagsmenge zu bestimmen." },
+      { prompt: "Was ist eine faire Auswertung eines Versuchs?", visual: "📋 🧪", answers: ["Beobachtungen genau notieren und mit der Vermutung vergleichen", "Unpassende Ergebnisse löschen", "Vor dem Versuch ein Ergebnis erfinden"], correct: 0, hint: "Notiere, was tatsächlich passiert ist, auch wenn es anders als erwartet war." },
+      { prompt: "Welche Handlung spart im Haushalt Wasser?", visual: "🪥 🚰", answers: ["Wasserhahn beim Zähneputzen abstellen", "Beim Einseifen die Dusche laufen lassen", "Sauberes Wasser ohne Grund wegschütten"], correct: 0, hint: "Dreh das Wasser ab, wenn du es gerade nicht brauchst." }
+    ]
+  },
+  {
+    id: "g4-zeit-geschichte-technik",
+    subject: "hsu",
+    subjectName: "Welt entdecken",
+    level: "Knobelrunde Klasse 4",
+    title: "Geschichte, Quellen und Technik",
+    description: "Ordne Ereignisse ein und bewerte historische Quellen.",
+    icon: "🕰️",
+    questions: [
+      { prompt: "Wie viele Jahre sind drei Jahrzehnte?", visual: "3 × 10 Jahre", answers: ["30 Jahre", "300 Jahre", "13 Jahre"], correct: 0, hint: "Ein Jahrzehnt hat zehn Jahre; drei davon sind 30." },
+      { prompt: "Wie viele Jahrzehnte hat ein Jahrhundert?", visual: "100 ÷ 10", answers: ["10", "100", "1 000"], correct: 0, hint: "Ein Jahrhundert hat 100 Jahre, also zehn Jahrzehnte." },
+      { prompt: "Welche Quelle ist eine Sachquelle?", visual: "🏺 📜", answers: ["Ein alter Gegenstand aus der untersuchten Zeit", "Eine erfundene Drachengeschichte", "Ein Wetterbericht von morgen"], correct: 0, hint: "Ein echter Gegenstand aus früher kann eine Sachquelle sein." },
+      { prompt: "Was kann ein Zeitzeuge am besten berichten?", visual: "🗣️", answers: ["Eigene Erlebnisse und Erinnerungen", "Alle Ereignisse der Weltgeschichte", "Sichere Vorhersagen für morgen"], correct: 0, hint: "Zeitzeugen erzählen von dem, was sie selbst erlebt oder erinnert haben." },
+      { prompt: "Warum vergleicht man mehrere Quellen zu einem Ereignis?", visual: "📜 📷", answers: ["Um Informationen zu prüfen und verschiedene Sichtweisen zu erkennen", "Damit alle Quellen gleich aussehen", "Um jede Quelle ungelesen wegzuwerfen"], correct: 0, hint: "Mehrere Quellen können ein umfassenderes Bild geben." },
+      { prompt: "Was bedeutet „Jahrhundert“?", visual: "🕰️", answers: ["Ein Zeitraum von 100 Jahren", "Ein Zeitraum von 10 Jahren", "Ein Zeitraum von 1 000 Tagen"], correct: 0, hint: "Ein Jahrhundert umfasst hundert Jahre." },
+      { prompt: "Welche Reihenfolge ist zeitlich richtig?", visual: "Vergangenheit · Gegenwart · Zukunft", answers: ["Vergangenheit, Gegenwart, Zukunft", "Zukunft, Gegenwart, Vergangenheit", "Gegenwart, Vergangenheit, Zukunft"], correct: 0, hint: "Früher kommt vor jetzt, Zukunft liegt noch vor uns." },
+      { prompt: "Was kann ein altes Foto belegen?", visual: "📷 🏘️", answers: ["Wie ein Ort zu einem bestimmten Zeitpunkt aussah", "Was alle Menschen damals dachten", "Was morgen sicher geschehen wird"], correct: 0, hint: "Ein Foto zeigt einen bestimmten Ausschnitt und Zeitpunkt." },
+      { prompt: "Warum muss man bei historischen Quellen auch ihre Grenzen beachten?", visual: "🔍 📜", answers: ["Eine Quelle zeigt nur einen Ausschnitt und kann eine Sichtweise haben", "Quellen enthalten immer alle Informationen", "Quellen sind nie nützlich"], correct: 0, hint: "Quellen geben Hinweise, aber nicht unbedingt ein vollständiges Bild." },
+      { prompt: "Was kann ein Museum für die Geschichte eines Ortes tun?", visual: "🏛️", answers: ["Gegenstände und Informationen zur Vergangenheit bewahren und zeigen", "Die Vergangenheit neu erfinden", "Alle alten Gegenstände zerstören"], correct: 0, hint: "Museen bewahren und erklären Zeugnisse aus früheren Zeiten." },
+      { prompt: "Was hat sich bei Telefonen im Lauf der Zeit verändert?", visual: "☎️ 📱", answers: ["Bauweise und Funktionen wurden technisch weiterentwickelt", "Telefone wurden zu Pflanzen", "Telefonieren braucht heute keine Technik"], correct: 0, hint: "Technische Gegenstände werden über die Zeit verändert und verbessert." },
+      { prompt: "Wie unterscheidest du historische Wirklichkeit von einer erfundenen Geschichte?", visual: "📚 🧠", answers: ["Quellen und überprüfbare Belege heranziehen", "Nur auf fantastische Figuren achten", "Jede Erzählung automatisch für wahr halten"], correct: 0, hint: "Historische Aussagen sollten zu Quellen und Belegen passen." }
+    ]
+  }
+];
+
+function mergeGradeFourTopics(targetId, sourceId, title, description) {
+  const target = klasse4Activities.find((activity) => activity.id === targetId);
+  const sourceIndex = klasse4Activities.findIndex((activity) => activity.id === sourceId);
+  const source = klasse4Activities.splice(sourceIndex, 1)[0];
+  target.questions = [...target.questions.slice(0, 6), ...source.questions.slice(0, 6)];
+  target.title = title;
+  target.description = description;
+}
+
+mergeGradeFourTopics("g4-geometrie", "g4-flaeche-volumen", "Geometrie, Flächen und Rauminhalt", "Untersuche Figuren, Maßstäbe und Einheitsflächen sowie Würfel.");

@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="Ein freundlicher Lernplatz für Kinder in der 1. und 2. Klasse: Deutsch, Mathematik und Heimat- und Sachunterricht.">
+  <meta name="theme-color" content="#1b221f">
+  <meta name="description" content="Ein freundlicher Lernplatz für Kinder in der 1., 2., 3. und 4. Klasse: Deutsch, Mathematik und Heimat- und Sachunterricht.">
   <title>Lernsterne — Mein Lernplatz</title>
   <link rel="stylesheet" href="styles.css">
   <script src="activities.js" defer></script>
   <script src="activities-grade2.js" defer></script>
+  <script src="activities-grade3.js" defer></script>
+  <script src="activities-grade4.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -20,6 +22,9 @@
     <div class="topbar-actions">
       <span class="topbar-note"><span class="sun-dot" aria-hidden="true"></span> Dein kleiner Lernplatz</span>
       <button class="grade-switch-button" id="change-grade" type="button" hidden>← Klassenwahl</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Zum hellen Design wechseln">
+        <span aria-hidden="true">☀️</span><span>Helles Design</span>
+      </button>
     </div>
   </header>
 
@@ -55,8 +60,67 @@
         </span>
         <span class="grade-card-decoration" aria-hidden="true">🚀</span>
       </button>
+      <button class="grade-card grade-card-three" type="button" data-grade="3">
+        <span class="grade-number" aria-hidden="true">3</span>
+        <span class="grade-card-copy">
+          <span class="grade-card-eyebrow">NEUES ENTDECKEN</span>
+          <strong>3. Klasse</strong>
+          <span>Große Zahlen, spannende Texte und die Welt erforschen.</span>
+          <span class="grade-card-cta">Lernplatz öffnen <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="grade-card-decoration" aria-hidden="true">🔭</span>
+      </button>
+      <button class="grade-card grade-card-four" type="button" data-grade="4">
+        <span class="grade-number" aria-hidden="true">4</span>
+        <span class="grade-card-copy">
+          <span class="grade-card-eyebrow">KLUG WEITERLERNEN</span>
+          <strong>4. Klasse</strong>
+          <span>Knifflige Rechenwege, starke Texte und neue Entdeckungen.</span>
+          <span class="grade-card-cta">Lernplatz öffnen <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="grade-card-decoration" aria-hidden="true">🧭</span>
+      </button>
     </section>
     <p class="grade-selector-note"><span aria-hidden="true">✨</span> Du kannst die Klasse jederzeit wechseln.</p>
+
+    <section class="grownups" aria-labelledby="grownups-title">
+      <div class="grownups-heading">
+        <span class="grownups-icon" aria-hidden="true">🤝</span>
+        <div>
+          <p class="eyebrow">FÜR GROSSE LERNBEGLEITER</p>
+          <h2 id="grownups-title">Materialien &amp; Tipps</h2>
+          <p>Ideen zum Weiterlernen – am besten gemeinsam mit einem Erwachsenen.</p>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.lehrplanplus.bayern.de/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-blue" aria-hidden="true">🏫</span>
+          <span><strong>LehrplanPLUS Bayern</strong><small>Offizieller Lehrplan und Lernziele</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.isb.bayern.de/schularten/grundschule/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-yellow" aria-hidden="true">📋</span>
+          <span><strong>ISB Grundschule</strong><small>Unterrichtsmaterialien und Infos in Bayern</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.bycs.de/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-blue" aria-hidden="true">☁️</span>
+          <span><strong>BayernCloud Schule</strong><small>Digitale Werkzeuge für bayerische Schulen</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://anton.app/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-purple" aria-hidden="true">🎮</span>
+          <span><strong>ANTON</strong><small>Weitere Übungen und Lernspiele</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://www.zum.de/grundschule/" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon resource-green" aria-hidden="true">💡</span>
+          <span><strong>ZUM Grundschule</strong><small>Offene Lernideen und Unterrichtsmaterial</small></span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="resource-note">Externe Seiten öffnen sich in einem neuen Tab. Bitte prüft dort die Eignung und Nutzungsrechte der einzelnen Materialien.</p>
+    </section>
   </main>
 
   <main class="page-shell" id="classroom" hidden>
@@ -112,44 +176,6 @@
       <div class="activity-grid" id="activity-grid" aria-live="polite"></div>
     </section>
 
-    <section class="grownups" aria-labelledby="grownups-title">
-      <div class="grownups-heading">
-        <span class="grownups-icon" aria-hidden="true">🤝</span>
-        <div>
-          <p class="eyebrow">FÜR GROSSE LERNBEGLEITER</p>
-          <h2 id="grownups-title">Materialien &amp; Tipps</h2>
-          <p>Ideen zum Weiterlernen – am besten gemeinsam mit einem Erwachsenen.</p>
-        </div>
-      </div>
-      <div class="resource-grid">
-        <a class="resource-card" href="https://www.lehrplanplus.bayern.de/" target="_blank" rel="noopener noreferrer">
-          <span class="resource-icon resource-blue" aria-hidden="true">🏫</span>
-          <span><strong>LehrplanPLUS Bayern</strong><small>Offizieller Lehrplan und Lernziele</small></span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="resource-card" href="https://www.isb.bayern.de/schularten/grundschule/" target="_blank" rel="noopener noreferrer">
-          <span class="resource-icon resource-yellow" aria-hidden="true">📋</span>
-          <span><strong>ISB Grundschule</strong><small>Unterrichtsmaterialien und Infos in Bayern</small></span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="resource-card" href="https://www.bycs.de/" target="_blank" rel="noopener noreferrer">
-          <span class="resource-icon resource-blue" aria-hidden="true">☁️</span>
-          <span><strong>BayernCloud Schule</strong><small>Digitale Werkzeuge für bayerische Schulen</small></span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="resource-card" href="https://anton.app/" target="_blank" rel="noopener noreferrer">
-          <span class="resource-icon resource-purple" aria-hidden="true">🎮</span>
-          <span><strong>ANTON</strong><small>Weitere Übungen und Lernspiele</small></span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="resource-card" href="https://www.zum.de/grundschule/" target="_blank" rel="noopener noreferrer">
-          <span class="resource-icon resource-green" aria-hidden="true">💡</span>
-          <span><strong>ZUM Grundschule</strong><small>Offene Lernideen und Unterrichtsmaterial</small></span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p class="resource-note">Externe Seiten öffnen sich in einem neuen Tab. Bitte prüft dort die Eignung und Nutzungsrechte der einzelnen Materialien.</p>
-    </section>
   </main>
 
   <footer class="footer">

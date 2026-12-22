@@ -2,8 +2,11 @@
 
 const activitiesByGrade = {
   1: klasse1Activities,
-  2: klasse2Activities
+  2: klasse2Activities,
+  3: klasse3Activities,
+  4: klasse4Activities
 };
+const gradeStorageNames = { 1: "eins", 2: "zwei", 3: "drei", 4: "vier" };
 const questionsPerRound = 4;
 const activityGrid = document.querySelector("#activity-grid");
 const gradeSelector = document.querySelector("#grade-selector");
@@ -14,6 +17,7 @@ const quizSubject = document.querySelector("#quiz-subject");
 const quizProgressFill = document.querySelector("#quiz-progress-fill");
 const liveMessage = document.querySelector("#live-message");
 const gradeSwitch = document.querySelector("#change-grade");
+const themeToggle = document.querySelector("#theme-toggle");
 let activities = [];
 let storageKey = "";
 let questionSetStorageKey = "";
@@ -26,13 +30,42 @@ let progress = { scores: {} };
 let sessionSeed = "";
 let questionSets = {};
 
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", isDark ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln");
+  themeToggle.lastElementChild.textContent = isDark ? "Helles Design" : "Dunkles Design";
+  themeToggle.firstElementChild.textContent = isDark ? "☀️" : "🌙";
+  document.querySelector('meta[name="theme-color"]').content = isDark ? "#1b221f" : "#f8f7f2";
+}
+
+function loadTheme() {
+  try {
+    setTheme(localStorage.getItem("lernsterne-theme") === "light" ? "light" : "dark");
+  } catch (error) {
+    console.warn("Design-Einstellung konnte nicht geladen werden.", error);
+    setTheme("dark");
+  }
+}
+
+function toggleTheme() {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  try {
+    localStorage.setItem("lernsterne-theme", theme);
+  } catch (error) {
+    console.warn("Design-Einstellung konnte nicht gespeichert werden.", error);
+  }
+}
+
 function openGrade(grade) {
   if (!Object.hasOwn(activitiesByGrade, grade)) {
     throw new RangeError(`Unbekannte Klassenstufe: ${grade}`);
   }
   activities = activitiesByGrade[grade];
-  storageKey = grade === 1 ? "klasse-eins-progress-v1" : "klasse-zwei-progress-v1";
-  questionSetStorageKey = grade === 1 ? "klasse-eins-question-set-v1" : "klasse-zwei-question-set-v1";
+  storageKey = `klasse-${gradeStorageNames[grade]}-progress-v1`;
+  questionSetStorageKey = `klasse-${gradeStorageNames[grade]}-question-set-v1`;
   progress = loadProgress();
   sessionSeed = loadSessionSeed();
   questionSets = buildQuestionSets(sessionSeed);
@@ -335,8 +368,11 @@ document.querySelectorAll(".grade-card").forEach((card) => {
   card.addEventListener("click", () => openGrade(Number(card.dataset.grade)));
 });
 gradeSwitch.addEventListener("click", showGradeSelector);
+themeToggle.addEventListener("click", toggleTheme);
 document.querySelector("#close-quiz").addEventListener("click", () => quizDialog.close());
 document.querySelector("#reshuffle-questions").addEventListener("click", reshuffleQuestionSets);
 quizDialog.addEventListener("click", (event) => {
   if (event.target === quizDialog) quizDialog.close();
 });
+
+loadTheme();
