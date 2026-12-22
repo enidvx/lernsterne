@@ -1,6 +1,6 @@
 "use strict";
 
-const activities = [
+const klasse1Activities = [
   {
     id: "erste-laute",
     subject: "deutsch",

@@ -4,25 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="Ein freundlicher Lernplatz für Kinder in der 1. Klasse: Deutsch, Mathematik und Heimat- und Sachunterricht.">
-  <title>Klasse Eins — Mein Lernplatz</title>
+  <meta name="description" content="Ein freundlicher Lernplatz für Kinder in der 1. und 2. Klasse: Deutsch, Mathematik und Heimat- und Sachunterricht.">
+  <title>Lernsterne — Mein Lernplatz</title>
   <link rel="stylesheet" href="styles.css">
   <script src="activities.js" defer></script>
+  <script src="activities-grade2.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Klasse Eins – Startseite">
+    <a class="brand" href="#" aria-label="Lernsterne – Startseite">
       <span class="brand-mark" aria-hidden="true">✿</span>
-      <span>klasse<span class="brand-highlight">eins</span></span>
+      <span>lern<span class="brand-highlight">sterne</span></span>
     </a>
-    <span class="topbar-note"><span class="sun-dot" aria-hidden="true"></span> Dein kleiner Lernplatz</span>
+    <div class="topbar-actions">
+      <span class="topbar-note"><span class="sun-dot" aria-hidden="true"></span> Dein kleiner Lernplatz</span>
+      <button class="grade-switch-button" id="change-grade" type="button" hidden>← Klassenwahl</button>
+    </div>
   </header>
 
-  <main class="page-shell">
+  <main class="grade-selection" id="grade-selector" aria-labelledby="grade-selector-title">
+    <section class="grade-selector-hero">
+      <div class="grade-selector-copy">
+        <p class="eyebrow">WILLKOMMEN BEI DEN LERNSTERNEN</p>
+        <h1 id="grade-selector-title">Was möchtest du heute lernen?</h1>
+        <p>Wähle deine Klasse und entdecke passende Übungen für deinen Lernweg.</p>
+      </div>
+      <div class="grade-selector-art" aria-hidden="true">
+        <span>📚</span><span>⭐</span><span>🌱</span><span>✦</span>
+      </div>
+    </section>
+    <section class="grade-choice-grid" aria-label="Klasse auswählen">
+      <button class="grade-card grade-card-one" type="button" data-grade="1">
+        <span class="grade-number" aria-hidden="true">1</span>
+        <span class="grade-card-copy">
+          <span class="grade-card-eyebrow">LOS GEHT'S</span>
+          <strong>1. Klasse</strong>
+          <span>Lesen, schreiben, rechnen und die Welt entdecken.</span>
+          <span class="grade-card-cta">Lernplatz öffnen <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="grade-card-decoration" aria-hidden="true">🌼</span>
+      </button>
+      <button class="grade-card grade-card-two" type="button" data-grade="2">
+        <span class="grade-number" aria-hidden="true">2</span>
+        <span class="grade-card-copy">
+          <span class="grade-card-eyebrow">WEITERWACHSEN</span>
+          <strong>2. Klasse</strong>
+          <span>Wörter erforschen, bis 100 rechnen und Neues verstehen.</span>
+          <span class="grade-card-cta">Lernplatz öffnen <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="grade-card-decoration" aria-hidden="true">🚀</span>
+      </button>
+    </section>
+    <p class="grade-selector-note"><span aria-hidden="true">✨</span> Du kannst die Klasse jederzeit wechseln.</p>
+  </main>
+
+  <main class="page-shell" id="classroom" hidden>
     <section class="welcome" aria-labelledby="welcome-title">
       <div class="welcome-copy">
-        <p class="eyebrow">SCHÖN, DASS DU DA BIST</p>
+        <p class="eyebrow" id="class-kicker">KLASSE 1 · SCHÖN, DASS DU DA BIST</p>
         <h1 id="welcome-title">Hallo, Lernprofi! <span aria-hidden="true">👋</span></h1>
         <p class="welcome-subtitle">Worauf hast du heute Lust?</p>
         <div class="welcome-note"><span aria-hidden="true">🌱</span> Üben in deinem Tempo. Jeder kleine Schritt zählt.</div>

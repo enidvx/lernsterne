@@ -1,22 +1,63 @@
 "use strict";
 
-const storageKey = "klasse-eins-progress-v1";
-const questionSetStorageKey = "klasse-eins-question-set-v1";
+const activitiesByGrade = {
+  1: klasse1Activities,
+  2: klasse2Activities
+};
 const questionsPerRound = 4;
 const activityGrid = document.querySelector("#activity-grid");
+const gradeSelector = document.querySelector("#grade-selector");
+const classroom = document.querySelector("#classroom");
 const quizDialog = document.querySelector("#quiz-dialog");
 const quizContent = document.querySelector("#quiz-content");
 const quizSubject = document.querySelector("#quiz-subject");
 const quizProgressFill = document.querySelector("#quiz-progress-fill");
 const liveMessage = document.querySelector("#live-message");
+const gradeSwitch = document.querySelector("#change-grade");
+let activities = [];
+let storageKey = "";
+let questionSetStorageKey = "";
 let activeActivity = null;
 let activeQuestions = [];
 let questionIndex = 0;
 let correctAnswers = 0;
 let answered = false;
-let progress = loadProgress();
-let sessionSeed = loadSessionSeed();
-let questionSets = buildQuestionSets(sessionSeed);
+let progress = { scores: {} };
+let sessionSeed = "";
+let questionSets = {};
+
+function openGrade(grade) {
+  if (!Object.hasOwn(activitiesByGrade, grade)) {
+    throw new RangeError(`Unbekannte Klassenstufe: ${grade}`);
+  }
+  activities = activitiesByGrade[grade];
+  storageKey = grade === 1 ? "klasse-eins-progress-v1" : "klasse-zwei-progress-v1";
+  questionSetStorageKey = grade === 1 ? "klasse-eins-question-set-v1" : "klasse-zwei-question-set-v1";
+  progress = loadProgress();
+  sessionSeed = loadSessionSeed();
+  questionSets = buildQuestionSets(sessionSeed);
+  gradeSelector.hidden = true;
+  classroom.hidden = false;
+  gradeSwitch.hidden = false;
+  document.querySelector("#class-kicker").textContent = `KLASSE ${grade} · SCHÖN, DASS DU DA BIST`;
+  document.title = `Klasse ${grade} — Mein Lernplatz`;
+  document.querySelectorAll(".subject-tab").forEach((tab) => {
+    const active = tab.dataset.filter === "all";
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+  renderActivities();
+  updateProgress();
+}
+
+function showGradeSelector() {
+  if (quizDialog.open) quizDialog.close();
+  activities = [];
+  classroom.hidden = true;
+  gradeSelector.hidden = false;
+  gradeSwitch.hidden = true;
+  document.title = "Lernsterne — Mein Lernplatz";
+}
 
 function createSessionSeed() {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -290,11 +331,12 @@ document.querySelectorAll(".subject-tab").forEach((tab) => {
   });
 });
 
+document.querySelectorAll(".grade-card").forEach((card) => {
+  card.addEventListener("click", () => openGrade(Number(card.dataset.grade)));
+});
+gradeSwitch.addEventListener("click", showGradeSelector);
 document.querySelector("#close-quiz").addEventListener("click", () => quizDialog.close());
 document.querySelector("#reshuffle-questions").addEventListener("click", reshuffleQuestionSets);
 quizDialog.addEventListener("click", (event) => {
   if (event.target === quizDialog) quizDialog.close();
 });
-
-renderActivities();
-updateProgress();

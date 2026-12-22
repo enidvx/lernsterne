@@ -15,6 +15,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   min-width: 320px;
@@ -53,9 +54,43 @@ button:focus-visible, a:focus-visible { outline: 3px solid #85bda4; outline-offs
 .brand-mark { color: #e3a442; font-size: 24px; }
 .brand-highlight { color: var(--green); }
 .topbar-note { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.topbar-actions { display: flex; align-items: center; gap: 18px; }
+.grade-switch-button { min-height: 36px; padding: 0 12px; border: 1px solid #e8e8df; border-radius: 99px; background: var(--paper); color: var(--green-dark); font-size: 12px; font-weight: 800; cursor: pointer; }
+.grade-switch-button:hover { border-color: #b8d3c3; background: #f2f8f2; }
 .sun-dot { width: 9px; height: 9px; border-radius: 50%; background: #e7b44f; box-shadow: 0 0 0 4px #f7eed9; }
 
 .page-shell { width: min(100% - 48px, 1024px); margin: 0 auto; }
+
+.grade-selection { width: min(100% - 48px, 1024px); margin: 40px auto 0; }
+.grade-selector-hero { position: relative; display: flex; min-height: 248px; align-items: center; padding: 38px 55px; overflow: hidden; border: 1px solid #e8eee4; border-radius: 26px; background: linear-gradient(112deg, #eff7eb 0%, #f5f7e9 59%, #fbf2da 100%); }
+.grade-selector-copy { position: relative; z-index: 1; max-width: 610px; }
+.grade-selector-copy .eyebrow { margin-bottom: 10px; }
+.grade-selector-copy h1 { margin: 0 0 12px; }
+.grade-selector-copy p:last-child { max-width: 470px; margin: 0; color: #637269; font-size: 16px; line-height: 1.6; }
+.grade-selector-art { position: absolute; top: 28px; right: 42px; display: grid; width: 235px; height: 190px; place-items: center; border-radius: 47% 53% 58% 42%; background: rgb(255 255 255 / 54%); transform: rotate(-5deg); }
+.grade-selector-art span { position: absolute; display: grid; place-items: center; }
+.grade-selector-art span:nth-child(1) { right: 50px; bottom: 28px; font-size: 75px; transform: rotate(5deg); }
+.grade-selector-art span:nth-child(2) { top: 17px; right: 42px; font-size: 34px; }
+.grade-selector-art span:nth-child(3) { bottom: 27px; left: 27px; font-size: 32px; }
+.grade-selector-art span:nth-child(4) { top: 52px; left: 39px; color: #e1ad4b; font-size: 24px; }
+.grade-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; margin-top: 21px; }
+.grade-card { position: relative; display: flex; min-height: 225px; align-items: center; gap: 22px; padding: 27px; overflow: hidden; border: 1px solid var(--line); border-radius: 21px; text-align: left; cursor: pointer; box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.grade-card:hover { transform: translateY(-4px); border-color: #c5d8c8; box-shadow: 0 17px 38px rgb(46 57 45 / 10%); }
+.grade-card-one { background: linear-gradient(125deg, #fffefa, #f1f7ed); }
+.grade-card-two { background: linear-gradient(125deg, #fffefa, #eef3ff); }
+.grade-number { display: grid; width: 74px; height: 74px; flex: 0 0 74px; place-items: center; border: 1px solid rgb(57 132 108 / 14%); border-radius: 24px; background: #e8f4ec; color: var(--green-dark); font-family: Nunito, "Segoe UI", sans-serif; font-size: 43px; font-weight: 900; box-shadow: 5px 5px 0 rgb(57 132 108 / 10%); }
+.grade-card-two .grade-number { border-color: rgb(103 127 183 / 14%); background: #eaf0ff; color: #526eaa; box-shadow: 5px 5px 0 rgb(82 110 170 / 10%); }
+.grade-card-copy { position: relative; z-index: 1; display: flex; max-width: 290px; flex-direction: column; align-items: flex-start; }
+.grade-card-eyebrow { margin-bottom: 5px; color: #758b77; font-size: 9px; font-weight: 800; letter-spacing: 1.3px; }
+.grade-card-copy strong { margin-bottom: 5px; font-family: Nunito, "Segoe UI", sans-serif; font-size: 25px; font-weight: 900; }
+.grade-card-copy > span:nth-child(3) { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.grade-card-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--green); font-size: 12px; font-weight: 800; }
+.grade-card-cta span { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: var(--mint); font-size: 15px; transition: transform .18s ease; }
+.grade-card-two .grade-card-cta { color: #526eaa; }
+.grade-card-two .grade-card-cta span { background: #e4ebff; }
+.grade-card:hover .grade-card-cta span { transform: translateX(3px); }
+.grade-card-decoration { position: absolute; right: 18px; bottom: 13px; font-size: 32px; opacity: .7; transform: rotate(-9deg); }
+.grade-selector-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 19px 0 0; color: var(--muted); font-size: 12px; }
 
 .welcome {
   position: relative;
@@ -219,6 +254,11 @@ h2 { margin-bottom: 0; font-size: 25px; font-weight: 900; letter-spacing: -.65px
 
 @media (max-width: 760px) {
   .topbar { height: 64px; padding: 0 22px; }
+  .grade-selection { width: min(100% - 36px, 620px); margin-top: 26px; }
+  .grade-selector-hero { min-height: 220px; padding: 30px 34px; }
+  .grade-selector-art { right: 22px; transform: scale(.85) rotate(-5deg); transform-origin: right center; }
+  .grade-card { min-height: 205px; gap: 15px; padding: 21px; }
+  .grade-number { width: 62px; height: 62px; flex-basis: 62px; border-radius: 20px; font-size: 36px; }
   .page-shell, .footer { width: min(100% - 36px, 620px); }
   .welcome { min-height: 230px; padding: 31px 32px; }
   .welcome-art { width: 190px; flex-basis: 190px; transform: scale(.88); transform-origin: right center; }
@@ -235,6 +275,22 @@ h2 { margin-bottom: 0; font-size: 25px; font-weight: 900; letter-spacing: -.65px
   .topbar { padding: 0 18px; }
   .brand { font-size: 20px; }
   .topbar-note { font-size: 11px; }
+  .topbar-actions { gap: 8px; }
+  .grade-switch-button { min-height: 34px; padding: 0 9px; font-size: 10px; }
+  .grade-selection { width: calc(100% - 30px); margin-top: 17px; }
+  .grade-selector-hero { min-height: 225px; padding: 25px 22px; border-radius: 21px; }
+  .grade-selector-copy { max-width: 83%; }
+  .grade-selector-copy .eyebrow { font-size: 9px; letter-spacing: 1px; }
+  .grade-selector-copy h1 { max-width: 300px; font-size: 29px; }
+  .grade-selector-copy p:last-child { font-size: 13px; }
+  .grade-selector-art { top: auto; right: -14px; bottom: -31px; transform: scale(.66) rotate(-5deg); transform-origin: right bottom; }
+  .grade-choice-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 14px; }
+  .grade-card { min-height: 168px; gap: 17px; padding: 18px; border-radius: 18px; }
+  .grade-number { width: 58px; height: 58px; flex-basis: 58px; border-radius: 18px; font-size: 33px; }
+  .grade-card-copy strong { font-size: 22px; }
+  .grade-card-cta { margin-top: 10px; }
+  .grade-card-decoration { right: 12px; bottom: 8px; font-size: 26px; }
+  .grade-selector-note { font-size: 10px; }
   .page-shell, .footer { width: calc(100% - 30px); }
   .welcome { min-height: 224px; margin-top: 17px; padding: 27px 23px; border-radius: 21px; }
   .welcome-copy { max-width: 77%; }
