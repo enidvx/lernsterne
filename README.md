@@ -27,7 +27,7 @@ The question selection is stored only for the current browser tab session. Reloa
 
 The page uses system fonts and does not load scripts, fonts, or other assets from third-party servers.
 
-You can test a demo version of it here: https://lopaben.mooo.com/lernsterne/
+You can test a demo version of it here: [https://enidvx.github.io/lernsterne/](https://enidvx.github.io/lernsterne/)
 
 Note: Test url may not always be accessible and subject to change.
 
