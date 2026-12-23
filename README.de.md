@@ -27,7 +27,7 @@ Die aktuelle Fragenauswahl wird nur für die jeweilige Browser-Tab-Sitzung gespe
 
 Die Seite verwendet Systemschriften und lädt keine Skripte, Schriftarten oder sonstigen Dateien von Drittanbieter-Servern.
 
-Eine Demo-Version kann hier getestet werden: https://lopaben.mooo.com/lernsterne/
+Eine Demo-Version kann hier getestet werden: [https://enidvx.github.io/lernsterne/](https://enidvx.github.io/lernsterne/)
 
 Hinweis: Die Testadresse ist möglicherweise nicht immer erreichbar und kann sich ändern.
 
